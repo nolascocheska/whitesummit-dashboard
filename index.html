@@ -1,0 +1,1684 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; frame-src 'self' https: blob: data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="leadgen-token" content="">
+<meta name="leadgen-demo" content="true">
+<meta name="leadgen-mode" content="static">
+<title>Autopilot · Dashboard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23338ced'/%3E%3Cstop offset='1' stop-color='%239887ef'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='%230f121a'/%3E%3Cpath d='M5 24 13 10l4 7 3-4 7 11z' fill='url(%23g)'/%3E%3Cpath d='m13 10 2.2 3.9L13 13l-1.6 1.6z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --page:#0a0c12; --surface:#12151d; --surface-2:#171b25; --surface-3:#1d2230;
+  --hair:rgba(255,255,255,.07); --hair-2:rgba(255,255,255,.12);
+  --grid:#222733; --axis:#3a404d;
+  --ink:#eef0f4; --ink-2:#a3a9b5; --ink-3:#8a909c;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888;
+  --o1:#1757ac; --o2:#2370cd; --o3:#338ced; --o4:#6aabf1; --o5:#9dc8f7; --o6:#cce3fd;
+  --good:#0aac23; --good-text:#53c556; --warning:#fbb315; --serious:#f18a59; --critical:#dc3c3d; --bad-text:#eb6263;
+  --brand-a:#338ced; --brand-b:#9887ef;
+  --radius:20px; --radius-sm:12px;
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font:400 14.5px/1.5 var(--font);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-20vh -10vw auto;height:90vh;pointer-events:none;z-index:0;
+  background:radial-gradient(40vw 40vh at 18% 18%,rgba(51,140,237,.16),transparent 70%),
+             radial-gradient(36vw 36vh at 82% 6%,rgba(152,135,239,.14),transparent 70%),
+             radial-gradient(30vw 30vh at 60% 40%,rgba(0,168,136,.06),transparent 70%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:44px 44px;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 65%);mask-image:linear-gradient(to bottom,#000,transparent 65%)}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{position:relative;z-index:1;width:min(1360px,100% - 48px);margin:0 auto}
+.card{background:linear-gradient(180deg,rgba(23,27,37,.9),rgba(18,21,29,.92));border:1px solid var(--hair);border-radius:var(--radius);box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 30px 60px -40px rgba(0,0,0,.8);position:relative}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 22px 0}
+.card-title{font-weight:600;font-size:15px;letter-spacing:-.01em;margin:0}
+.card-sub{color:var(--ink-2);font-size:13px;margin-top:2px}
+.muted{color:var(--ink-2)}
+.tnum{font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--hair-2);background:rgba(255,255,255,.03);cursor:pointer;font-weight:500;font-size:13.5px;text-decoration:none;transition:background .15s,border-color .15s,transform .15s}
+.btn:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,.seg button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+.btn svg{width:16px;height:16px}
+.btn-primary{border:0;background:linear-gradient(135deg,var(--brand-a),var(--brand-b));color:#fff;box-shadow:0 8px 24px -10px rgba(91,120,240,.8)}
+.btn-primary:hover{background:linear-gradient(135deg,#4699f0,#a597f2)}
+.btn-sm{height:30px;padding:0 9px;gap:6px;font-size:12.5px;border-radius:9px}
+.btn-sm svg{width:14px;height:14px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);background:rgba(10,12,18,.72);border-bottom:1px solid var(--hair)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;font-size:16px}
+.logo small{display:block;font-weight:500;color:var(--ink-2);font-size:11.5px;letter-spacing:.02em}
+.pill{display:inline-flex;align-items:center;gap:9px;height:34px;padding:0 14px 0 12px;border-radius:999px;border:1px solid var(--hair-2);background:rgba(255,255,255,.03);font-size:13px;color:var(--ink-2);white-space:nowrap}
+.pill b{color:var(--ink);font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ink-3);position:relative;flex:none}
+.dot.live{background:var(--good)}
+.dot.live::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--good);opacity:0;animation:ping 2s ease-out infinite}
+.dot.paused{background:var(--warning)}
+.dot.busy{background:var(--s1)}
+.dot.busy::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--s1);border-right-color:transparent;animation:spin 1s linear infinite}
+@keyframes ping{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.8);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--hair-2);color:var(--ink-2)}
+.badge-demo{border-color:rgba(152,135,239,.45);color:#cfc6ff;background:rgba(152,135,239,.12)}
+.spacer{flex:1}
+.demo-banner{margin-top:18px;padding:12px 16px;border-radius:14px;border:1px solid rgba(152,135,239,.35);background:linear-gradient(90deg,rgba(152,135,239,.14),rgba(51,140,237,.08));color:#d9d3ff;font-size:13.5px}
+.demo-banner b{color:#fff}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin-top:26px}
+.hero-main{padding:30px 32px 28px;overflow:hidden;border:1px solid transparent;background:
+  linear-gradient(180deg,rgba(23,27,37,.96),rgba(15,18,26,.96)) padding-box,
+  linear-gradient(135deg,rgba(51,140,237,.7),rgba(152,135,239,.55) 45%,rgba(0,168,136,.35)) border-box}
+.hero-main::after{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(152,135,239,.22),transparent 65%);pointer-events:none}
+.greet{color:var(--ink-2);font-size:15px}
+.hero-fig{display:flex;align-items:flex-end;gap:18px;margin-top:10px}
+.hero-num{font-size:84px;line-height:.9;font-weight:700;letter-spacing:-.04em;background:linear-gradient(135deg,#fff 30%,#c9d7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-label{font-size:20px;font-weight:600;letter-spacing:-.015em;max-width:22ch;padding-bottom:6px}
+.hero-value{margin-top:14px;color:var(--ink-2);font-size:15px}
+.hero-value b{color:var(--ink);font-weight:600}
+.hero-people{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.person{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px 0 5px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--hair);font-size:13px;cursor:pointer;transition:background .15s}
+.person:hover{background:rgba(255,255,255,.09)}
+.person img{width:24px;height:24px;border-radius:7px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.today{padding:24px 26px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.ring{position:relative;width:148px;height:148px}
+.ring svg{width:148px;height:148px;transform:rotate(-90deg)}
+.ring .label{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .label b{display:block;font-size:26px;font-weight:700;letter-spacing:-.02em}
+.ring .label span{display:block;font-size:12px;color:var(--ink-2)}
+.today-list{display:grid;gap:14px}
+.today-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13.5px;color:var(--ink-2)}
+.today-row b{color:var(--ink);font-size:15px;font-weight:600}
+.meter{height:8px;border-radius:999px;background:rgba(51,140,237,.18);overflow:hidden;margin-top:7px}
+.meter i{display:block;height:100%;border-radius:999px;background:var(--s1);width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+
+/* filters */
+.filters{display:flex;align-items:center;gap:14px;margin:26px 0 14px}
+.seg{display:inline-flex;padding:3px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid var(--hair)}
+.seg button{border:0;background:transparent;height:30px;padding:0 13px;border-radius:8px;cursor:pointer;color:var(--ink-2);font-size:13px;font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--surface-3);color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 4px 14px -6px rgba(0,0,0,.6)}
+.updated{color:var(--ink-3);font-size:12.5px}
+
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;transition:opacity .25s}
+.kpi{padding:18px 18px 14px;min-height:150px;display:flex;flex-direction:column}
+.kpi-label{color:var(--ink-2);font-size:13px;font-weight:500}
+.kpi-value{font-size:34px;font-weight:700;letter-spacing:-.03em;margin-top:8px;line-height:1}
+.kpi-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:12px}
+.delta{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600}
+.delta.up-good,.delta.down-good{color:var(--good-text)}
+.delta.up-bad,.delta.down-bad{color:var(--bad-text)}
+.delta.flat{color:var(--ink-3)}
+.delta svg{width:12px;height:12px}
+.kpi-note{font-size:12.5px;color:var(--ink-2)}
+.spark{width:84px;height:28px;overflow:visible}
+
+/* chart + funnel */
+.row2{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;margin-top:18px}
+.chart-card{padding-bottom:18px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;padding:14px 22px 0;color:var(--ink-2);font-size:12.5px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{display:inline-block;width:16px;height:2px;border-radius:2px}
+.chart{position:relative;padding:6px 14px 0 8px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.tooltip{position:absolute;pointer-events:none;z-index:5;min-width:170px;padding:10px 12px;border-radius:12px;background:rgba(14,17,24,.96);border:1px solid var(--hair-2);box-shadow:0 18px 40px -18px #000;font-size:12.5px;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
+.tooltip.on{opacity:1;transform:none}
+.tooltip .t-date{color:var(--ink-2);margin-bottom:6px}
+.tooltip .t-row{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.tooltip .t-row b{font-size:14px}
+.tooltip .t-key{display:inline-flex;align-items:center;gap:7px;color:var(--ink-2)}
+.tooltip .t-key i{width:12px;height:2px;border-radius:2px;display:inline-block}
+.mini-toggle{display:flex;gap:8px;align-items:center}
+.funnel{padding:16px 22px 22px;display:grid;gap:13px}
+.f-row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;cursor:default}
+.f-label{font-size:13px;color:var(--ink-2)}
+.f-conv{font-size:12px;color:var(--ink-3);text-align:right}
+.f-track{grid-column:1 / -1;display:flex;align-items:center;gap:10px}
+.f-bar{height:20px;border-radius:0 4px 4px 0;min-width:2px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.f-val{font-weight:600;font-size:13.5px}
+.f-row:hover .f-bar,.f-row:focus .f-bar{filter:brightness(1.15)}
+
+table.data{width:100%;border-collapse:collapse;font-size:13px}
+table.data th{text-align:left;font-weight:500;color:var(--ink-2);padding:10px 12px;border-bottom:1px solid var(--hair);white-space:nowrap}
+table.data td{padding:11px 12px;border-bottom:1px solid var(--hair)}
+table.data td.num,table.data th.num{text-align:right;font-variant-numeric:tabular-nums}
+
+/* sections */
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:40px 0 14px;scroll-margin-top:84px}
+.section-head h2{margin:0;font-size:20px;letter-spacing:-.02em}
+.section-head p{margin:4px 0 0;color:var(--ink-2)}
+
+.hot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px}
+.hot{padding:18px;display:flex;flex-direction:column;gap:14px;cursor:pointer;transition:transform .2s,border-color .2s}
+.hot:hover{transform:translateY(-2px);border-color:var(--hair-2)}
+.who{display:flex;align-items:center;gap:12px}
+.who img{width:42px;height:42px;border-radius:12px;flex:none;background:var(--surface-3)}
+.who b{display:block;font-size:14.5px;font-weight:600}
+.who span{font-size:12.5px;color:var(--ink-2)}
+.quote{position:relative;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid var(--hair);font-size:14px;line-height:1.5}
+.hot-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--ink-2)}
+.actions{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(255,255,255,.06);color:var(--ink-2);white-space:nowrap}
+.chip svg{width:12px;height:12px}
+.chip.good{background:rgba(10,172,35,.14);color:var(--good-text)}
+.chip.warning{background:rgba(251,179,21,.14);color:var(--warning)}
+.chip.serious{background:rgba(241,138,89,.14);color:var(--serious)}
+.chip.critical{background:rgba(220,60,61,.16);color:#ff8f8f}
+.chip.info{background:rgba(255,255,255,.08);color:var(--ink)}
+.empty{padding:34px;text-align:center;color:var(--ink-2)}
+
+/* text & call */
+.calls-note{color:var(--ink-2);font-size:13px;line-height:1.5;margin:-4px 0 12px;max-width:86ch}
+.calls-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px}
+.call-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:14px}
+.call{padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.call.due{border-color:rgba(251,179,21,.35)}
+.call.pending .call-acts{opacity:.55}
+.call-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.call-top .who,.call-top .who>div{min-width:0}
+.call-top .who b{overflow-wrap:anywhere}
+.call-top .chip{flex:none}
+.call-line{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink-2);min-width:0}
+.call-line>svg{width:15px;height:15px;flex:none}
+.call-line .url{flex:1;min-width:0}
+.call-go{display:grid;grid-template-columns:1fr auto;gap:8px}
+.call-go .btn{justify-content:center;height:44px;font-size:14.5px;white-space:nowrap}
+.call-go .btn:only-child{grid-column:1/-1}
+.call-note{margin:0;font-size:12.5px;line-height:1.45;color:var(--ink-2)}
+.call-more{border:1px solid var(--hair);border-radius:12px;background:rgba(255,255,255,.025)}
+.call-more>summary{cursor:pointer;padding:10px 12px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.call-msg{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5;padding:0 12px 10px}
+.call-more .btn{margin:0 12px 12px}
+.call-script{margin:0;padding:0 14px 12px 34px;font-size:13.5px;line-height:1.5;display:grid;gap:6px}
+.call-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.call-acts .btn{height:38px;justify-content:center}
+.calls-later{margin-top:14px}
+.calls-later>summary{cursor:pointer;padding:16px 20px;font-weight:600;font-size:14px}
+.calls-later .call-grid{padding:0 14px 14px}
+
+/* clients: after "won" */
+.client-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:14px}
+.client{padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.client.live{border-color:rgba(10,172,35,.28)}
+.client.pending .client-acts{opacity:.55}
+.client-next{margin:0;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--hair);font-size:13.5px;line-height:1.45}
+.client-line{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;color:var(--ink-2);min-width:0}
+.client-line>svg{width:15px;height:15px;flex:none;margin-top:2px}
+.client-line .url,.client-line .txt{flex:1;min-width:0;overflow-wrap:anywhere}
+.client-line .url{white-space:normal}
+.client-acts{display:flex;flex-wrap:wrap;gap:6px}
+.client-acts .btn{height:38px}
+.dns{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:6px 0 0;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.035);border:1px solid var(--hair);font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
+.dns dt{color:var(--ink-3)}
+.dns dd{margin:0;overflow-wrap:anywhere}
+.photo-strip{display:flex;flex-wrap:wrap;gap:8px}
+.photo-strip figure{margin:0;display:grid;gap:3px;font-size:11.5px;color:var(--ink-3)}
+.photo-strip img{width:84px;height:63px;object-fit:cover;border-radius:8px;border:1px solid var(--hair)}
+
+/* owner view alerts */
+.views-line{display:flex;align-items:center;gap:7px;font-size:12.5px;color:#cfc6ff;min-width:0}
+.views-line svg{width:14px;height:14px;flex:none}
+.views-line span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip.opened{background:rgba(152,135,239,.18);color:#d9d3ff}
+.call.opened{border-color:rgba(152,135,239,.5)}
+.call-cue{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:rgba(152,135,239,.16);color:#e3ddff;font-weight:600;font-size:13.5px}
+.call-cue svg{width:16px;height:16px;flex:none}
+.views-note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;border:1px solid rgba(152,135,239,.35);background:rgba(152,135,239,.08);font-size:13.5px;line-height:1.45}
+.views-note svg{width:16px;height:16px;flex:none;margin-top:2px;color:#cfc6ff}
+.views-note .muted{font-size:12.5px;margin-top:2px}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px}
+.site{overflow:hidden;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s}
+.site:hover{transform:translateY(-4px);border-color:var(--hair-2);box-shadow:0 30px 60px -30px rgba(0,0,0,.9),0 0 0 1px rgba(152,135,239,.18)}
+.thumb{position:relative;aspect-ratio:16/10.5;overflow:hidden;background:var(--surface-3);border-bottom:1px solid var(--hair)}
+.thumb iframe{position:absolute;left:0;top:0;width:1280px;height:840px;border:0;transform-origin:0 0;pointer-events:none;background:#fff;opacity:0;transition:opacity .5s}
+.thumb iframe.loaded{opacity:1}
+.thumb::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(to top,rgba(10,12,18,.55),transparent);pointer-events:none}
+.thumb .browser{position:absolute;left:10px;top:10px;z-index:2;display:flex;gap:5px}
+.thumb .browser i{width:7px;height:7px;border-radius:50%;background:rgba(0,0,0,.25)}
+.site-body{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.site-body img{width:34px;height:34px;border-radius:9px;flex:none}
+.site-body .nm{min-width:0;flex:1}
+.site-body b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.swatches{display:flex;margin-top:4px}
+.swatches i{width:14px;height:14px;border-radius:50%;border:2px solid var(--surface);margin-left:-4px}
+.swatches i:first-child{margin-left:0}
+.url{font-size:12px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+/* map + feed */
+.row3{display:grid;grid-template-columns:1.6fr 1fr;gap:18px}
+#map{position:relative;height:430px;margin-top:10px;border-radius:0 0 var(--radius) var(--radius);overflow:hidden;
+  background:radial-gradient(60% 70% at 50% 45%,rgba(51,140,237,.10),transparent 70%),#0e1118}
+#map svg{display:block;width:100%;height:100%}
+#map .pt{cursor:pointer;transition:r .15s}
+#map .hit{fill:transparent;cursor:pointer}
+#map .city{font:600 12px var(--font);fill:#a3a9b5;letter-spacing:.02em}
+#map .city-n{font:500 11px var(--font);fill:#8a909c}
+.map-tip{position:absolute;pointer-events:none;z-index:4;padding:9px 11px;border-radius:10px;background:rgba(14,17,24,.96);border:1px solid var(--hair-2);font-size:12.5px;opacity:0;transition:opacity .12s;max-width:240px}
+.map-tip.on{opacity:1}
+.map-tip b{display:block;font-size:13px}
+.map-legend{display:flex;flex-wrap:wrap;gap:14px;padding:12px 22px 0;font-size:12.5px;color:var(--ink-2)}
+.map-legend span{display:inline-flex;align-items:center;gap:7px}
+.map-legend i{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 2px var(--surface)}
+.feed{max-height:486px;overflow:auto;padding:12px 10px 14px 14px;margin-top:6px}
+.feed-item{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:10px 8px;border-radius:12px;animation:rise .45s ease both}
+.feed-item:hover{background:rgba(255,255,255,.03)}
+.feed-ico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.05);color:var(--ink-2)}
+.feed-ico svg{width:15px;height:15px}
+.feed-text{font-size:13.5px;line-height:1.4}
+.feed-time{font-size:12px;color:var(--ink-3);margin-top:2px}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* leads table */
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:18px 22px 8px}
+.search{flex:1;min-width:220px;max-width:340px;height:36px;border-radius:10px;border:1px solid var(--hair-2);background:rgba(255,255,255,.03);color:var(--ink);padding:0 12px 0 36px;font:inherit;outline:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238a909c' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:12px center}
+.search:focus{border-color:var(--s1)}
+.table-wrap{overflow:auto;max-height:560px;padding:0 10px 10px}
+.leads th{position:sticky;top:0;background:#141822;z-index:1;cursor:pointer;user-select:none}
+.leads th[aria-sort]::after{content:" ↓";color:var(--ink-3)}
+.leads th[aria-sort="ascending"]::after{content:" ↑"}
+.leads tbody tr{cursor:pointer;transition:background .12s}
+.leads tbody tr:hover{background:rgba(255,255,255,.03)}
+.biz{display:flex;align-items:center;gap:10px}
+.biz img,.biz .ph{width:28px;height:28px;border-radius:8px;flex:none}
+.biz .ph{display:grid;place-items:center;background:rgba(255,255,255,.06);color:var(--ink-2);font-size:11px;font-weight:700}
+.biz b{font-weight:600;display:block}
+.biz span{color:var(--ink-3);font-size:12px}
+
+/* health */
+.row4{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:18px;margin-top:18px}
+.list{padding:16px 22px 22px;display:grid;gap:12px}
+.list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13.5px}
+.list-row .muted{font-size:12.5px}
+.ok{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:12.5px}
+.ok svg{width:14px;height:14px}
+.ok.yes{color:var(--good-text)}
+.ok.no{color:#ff8f8f}
+.ok.opt{color:var(--ink-3)}
+.big-stat{font-size:28px;font-weight:700;letter-spacing:-.02em}
+
+footer{color:var(--ink-3);font-size:12.5px;text-align:center;padding:40px 0 50px}
+
+/* drawer */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(5,6,10,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:41;width:min(620px,100%);background:#10131a;border-left:1px solid var(--hair-2);box-shadow:-40px 0 80px -30px #000;transform:translateX(102%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer-head{display:flex;align-items:center;gap:14px;padding:20px 22px;border-bottom:1px solid var(--hair)}
+.drawer-head img{width:48px;height:48px;border-radius:13px}
+.drawer-head h3{margin:0;font-size:18px;letter-spacing:-.015em}
+.drawer-body{overflow:auto;padding:18px 22px 40px;display:flex;flex-direction:column;gap:18px}
+.drawer-body>*{flex-shrink:0}
+.close{margin-left:auto;width:36px;height:36px;border-radius:10px;border:1px solid var(--hair-2);background:transparent;cursor:pointer;display:grid;place-items:center}
+.preview{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:1px solid var(--hair-2);background:#fff}
+.preview iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0}
+.block-title{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin:0 0 8px}
+.mail{white-space:pre-wrap;font-size:13.5px;line-height:1.55;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid var(--hair)}
+.mail .subj{font-weight:600;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--hair)}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:8px 14px;font-size:13.5px}
+.kv dt{color:var(--ink-2)}
+.kv dd{margin:0;word-break:break-word}
+.timeline{display:grid;gap:2px}
+.tl{display:grid;grid-template-columns:18px 1fr auto;gap:10px;align-items:start;font-size:13px;padding:7px 0}
+.tl i{width:9px;height:9px;border-radius:50%;margin:5px 0 0 4px;background:var(--axis)}
+.tl .when{color:var(--ink-3);font-size:12px;white-space:nowrap}
+.review{font-size:13.5px;padding:10px 0;border-bottom:1px solid var(--hair)}
+.review:last-child{border-bottom:0}
+
+/* toast + modal */
+.toasts{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;display:grid;gap:8px}
+.toast{padding:11px 16px;border-radius:12px;background:#1a1f2b;border:1px solid var(--hair-2);box-shadow:0 20px 40px -20px #000;font-size:13.5px;animation:rise .3s ease both}
+
+.refreshing{opacity:.55}
+.thumb-ph{position:absolute;inset:0;display:grid;place-items:center}
+.thumb-ph img,.thumb-ph .ph{width:58px;height:58px;border-radius:16px;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+.lock{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:24px;
+  background:radial-gradient(50vw 50vh at 20% 15%,rgba(51,140,237,.16),transparent 70%),radial-gradient(45vw 45vh at 85% 10%,rgba(152,135,239,.14),transparent 70%),var(--page)}
+.lock-card{width:min(440px,100%);padding:34px 30px 28px;text-align:center}
+.lock-card h1{margin:18px 0 8px;font-size:24px;letter-spacing:-.02em}
+.lock-card p{color:var(--ink-2);margin:0 0 18px;line-height:1.55}
+.lock-card code{font-size:12.5px;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.07);color:var(--ink)}
+.lock-card input{width:100%;height:46px;border-radius:12px;border:1px solid var(--hair-2);background:rgba(255,255,255,.04);color:var(--ink);padding:0 14px;font:inherit;outline:none}
+.lock-card input:focus{border-color:var(--s1)}
+.lock-card .btn{width:100%;justify-content:center;height:46px;margin-top:10px}
+.lock-err{color:#ff8f8f;font-size:13px;min-height:18px;margin:10px 0 0}
+.lock-note{font-size:12.5px;color:var(--ink-3);margin-top:14px!important}
+body.locked .top,body.locked main{visibility:hidden}
+@media (max-width:1200px){.kpis{grid-template-columns:repeat(3,1fr)}.row4{grid-template-columns:1fr 1fr}}
+@media (max-width:980px){.hero,.row2,.row3,.row4{grid-template-columns:1fr}.today{grid-template-columns:1fr;justify-items:center}.pill .extra{display:none}}
+@media (max-width:620px){.kpis{grid-template-columns:repeat(2,1fr)}.wrap{width:calc(100% - 24px)}.hero-num{font-size:64px}.top .btn span{display:none}.top .btn{padding:0 10px}.top .wrap{gap:10px}.logo div,#mode-badge,#demo-badge{display:none!important}.filters{flex-wrap:wrap}.seg{max-width:100%;overflow-x:auto;scrollbar-width:none}.seg button{padding:0 10px;white-space:nowrap}.hero-main{padding:24px 22px}.today{padding:22px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="logo">
+      <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#338ced"/><stop offset="1" stop-color="#9887ef"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="#151a25" stroke="rgba(255,255,255,.1)"/><path d="M5 24 13 10l4 7 3-4 7 11z" fill="url(#lg)"/><path d="m13 10 2.2 3.9L13 13l-1.6 1.6z" fill="#fff"/></svg>
+      <div><span id="agency">Autopilot</span><small>Client autopilot</small></div>
+    </div>
+    <div class="pill" id="status-pill" role="status" aria-live="polite"><span class="dot" id="status-dot"></span><b id="status-text">Loading…</b><span class="extra" id="status-extra"></span></div>
+    <div class="spacer"></div>
+    <span class="badge badge-demo" id="demo-badge" hidden>Demo data</span>
+    <span class="badge" id="mode-badge" hidden></span>
+    <a class="btn" id="online-btn" href="#" target="_blank" rel="noopener" hidden title="Open your private online dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>Online</span></a>
+    <a class="btn btn-primary" id="setup-btn" href="/setup" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Finish setup</span></a>
+    <button class="btn" id="pause-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6v12M15 6v12"/></svg><span>Pause</span></button>
+    <button class="btn btn-primary" id="run-btn" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg><span>Run now</span></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="demo-banner" id="demo-banner" hidden><b>Sample data.</b> These are fictional businesses so you can see the autopilot at work. Your real numbers replace them automatically once it finds its first business.</div>
+  <section class="hero" aria-label="Overview">
+    <div class="card hero-main">
+      <div class="greet" id="greet">Hello</div>
+      <div class="hero-fig"><div class="hero-num" id="hero-num">0</div><div class="hero-label" id="hero-label">owners replied and are waiting on you</div></div>
+      <div class="hero-value" id="hero-value"></div>
+      <div class="hero-people" id="hero-people"></div>
+      <div class="hero-actions"><a class="btn btn-primary" href="#replies">Answer them</a><a class="btn" href="#clients" id="clients-btn" hidden>Clients</a><a class="btn" href="#calls" id="calls-btn" hidden>Text &amp; call</a><a class="btn" href="#sites">See the sites</a></div>
+    </div>
+    <div class="card today">
+      <div class="ring" aria-hidden="true">
+        <svg viewBox="0 0 148 148"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#338ced"/><stop offset="1" stop-color="#9887ef"/></linearGradient></defs>
+          <circle cx="74" cy="74" r="62" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="10"/>
+          <circle id="ring-arc" cx="74" cy="74" r="62" fill="none" stroke="url(#rg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="389.6" stroke-dashoffset="389.6" style="transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)"/>
+        </svg>
+        <div class="label"><div><span id="ring-top">Next run</span><b id="ring-mid">—</b><span id="ring-bot"></span></div></div>
+      </div>
+      <div class="today-list">
+        <div class="card-title">Today</div>
+        <div><div class="today-row"><span>Emails sent</span><b class="tnum" id="t-emails">0</b></div><div class="meter" aria-hidden="true"><i id="t-meter"></i></div><div class="today-row" style="margin-top:6px"><span id="t-cap" style="font-size:12px"></span></div></div>
+        <div class="today-row"><span>Sites published</span><b id="t-sites">0</b></div>
+        <div class="today-row"><span>Replies</span><b id="t-replies">0</b></div>
+        <div class="today-row" id="t-views-row" hidden><span>Preview views</span><b id="t-views">0</b></div>
+        <div class="today-row"><span>Spend (est.)</span><b id="t-spend">$0</b></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="filters" role="group" aria-label="Date range">
+    <div class="seg" id="range">
+      <button type="button" data-days="7" aria-pressed="false">7 days</button>
+      <button type="button" data-days="30" aria-pressed="true">30 days</button>
+      <button type="button" data-days="90" aria-pressed="false">90 days</button>
+      <button type="button" data-days="all" aria-pressed="false">All time</button>
+    </div>
+    <span class="updated" id="updated"></span>
+  </div>
+
+  <section class="kpis" id="kpis" aria-label="Key numbers"></section>
+
+  <section class="row2">
+    <div class="card chart-card">
+      <div class="card-head">
+        <div><h3 class="card-title" id="chart-title">Momentum</h3><div class="card-sub" id="chart-sub">Running totals over the selected range</div></div>
+        <div class="mini-toggle">
+          <div class="seg" id="chart-mode"><button type="button" data-mode="total" aria-pressed="true">Total</button><button type="button" data-mode="daily" aria-pressed="false">Daily</button></div>
+          <button class="btn btn-sm" id="chart-table-btn" type="button" aria-pressed="false">Table</button>
+        </div>
+      </div>
+      <div class="legend" id="chart-legend"></div>
+      <div class="chart" id="chart"></div>
+      <div id="chart-table" hidden style="padding:8px 14px 0;max-height:320px;overflow:auto"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div><h3 class="card-title">Funnel</h3><div class="card-sub">Businesses first found in this range, by how far they got</div></div></div>
+      <div class="funnel" id="funnel"></div>
+    </div>
+  </section>
+
+  <div class="section-head" id="replies"><div><h2>Replies waiting for you</h2><p>The autopilot already answered with your offer. Your move: close them.</p></div></div>
+  <section class="hot-grid" id="hot"></section>
+
+  <div class="section-head" id="clients"><div><h2>Clients</h2><p>Everyone you marked won, from their first photos to their own web address.</p></div></div>
+  <p class="calls-note">The autopilot asks each new client for photos, their web address and any changes, then publishes their finished website on its own free address and points the preview there. It goes live as soon as photos arrive, after a few days without them, or right away with Publish. It never rewrites their wording: what they write comes to you.</p>
+  <div class="calls-bar" id="clients-bar"></div>
+  <section class="client-grid" id="client-grid" aria-label="Clients"></section>
+
+  <div class="section-head" id="calls"><div><h2>Text &amp; call</h2><p>These businesses publish no email, so their preview waits for you to text or call them from your phone.</p></div></div>
+  <p class="calls-note">The autopilot never texts or calls anyone. Each button opens your own Messages or Phone app with everything filled in, and you press send, one business at a time. Every text says who you are and how to say no. If someone says no, tap Not interested and they won't be contacted again.</p>
+  <div class="calls-bar" id="calls-bar"></div>
+  <section class="call-grid" id="call-grid" aria-label="Businesses to text or call"></section>
+  <details class="card calls-later" id="calls-later" hidden><summary id="calls-later-title">Waiting for news</summary><div class="call-grid" id="calls-later-grid"></div></details>
+
+  <div class="section-head" id="sites"><div><h2>Sites the autopilot built</h2><p id="sites-sub">Every preview, live. Click one for the details.</p></div></div>
+  <section class="gallery" id="gallery"></section>
+
+  <div class="section-head"><div><h2>Coverage & activity</h2><p>Where the autopilot is working, and what it just did.</p></div></div>
+  <section class="row3">
+    <div class="card">
+      <div class="card-head"><div><h3 class="card-title">Map</h3><div class="card-sub" id="map-sub">Every business found</div></div></div>
+      <div class="map-legend" id="map-legend"></div>
+      <div id="map"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div><h3 class="card-title">Live activity</h3><div class="card-sub">Newest first</div></div></div>
+      <div class="feed" id="feed"></div>
+    </div>
+  </section>
+
+  <div class="section-head"><div><h2>All businesses</h2><p id="leads-sub"></p></div></div>
+  <section class="card">
+    <div class="toolbar">
+      <input class="search" id="search" type="search" placeholder="Search name, city, email…" aria-label="Search businesses">
+      <div class="seg" id="lead-filter">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="hot" aria-pressed="false">Replied</button>
+        <button type="button" data-f="clients" aria-pressed="false">Clients</button>
+        <button type="button" data-f="live" aria-pressed="false">Site live</button>
+        <button type="button" data-f="call" aria-pressed="false">Text &amp; call</button>
+        <button type="button" data-f="queue" aria-pressed="false">In queue</button>
+        <button type="button" data-f="skipped" aria-pressed="false">Skipped</button>
+      </div>
+    </div>
+    <div class="table-wrap"><table class="data leads" id="leads"></table></div>
+  </section>
+
+  <section class="row4">
+    <div class="card">
+      <div class="card-head"><div><h3 class="card-title">Connections</h3><div class="card-sub" id="schedule-sub"></div></div></div>
+      <div class="list" id="services"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div><h3 class="card-title">Sending & spend</h3><div class="card-sub">Warm-up protects your inbox</div></div></div>
+      <div class="list" id="limits"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div><h3 class="card-title">Campaigns</h3><div class="card-sub">Niches and areas being scanned</div></div></div>
+      <div class="list" id="campaigns"></div>
+    </div>
+  </section>
+  <footer id="footer">Local dashboard · your data stays on this Mac · refreshes every 30 seconds</footer>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="drawer-title" role="dialog">
+  <div class="drawer-head"><img id="d-logo" alt=""><div><h3 id="drawer-title"></h3><div class="muted" id="d-sub" style="font-size:13px"></div></div>
+    <button class="close" id="d-close" type="button" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="drawer-body" id="d-body"></div>
+</aside>
+<div class="lock" id="lock" hidden>
+  <form class="card lock-card" id="lock-form" autocomplete="off">
+    <svg width="52" height="52" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#338ced"/><stop offset="1" stop-color="#9887ef"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="#151a25" stroke="rgba(255,255,255,.1)"/><path d="M5 24 13 10l4 7 3-4 7 11z" fill="url(#lg2)"/><path d="m13 10 2.2 3.9L13 13l-1.6 1.6z" fill="#fff"/></svg>
+    <h1>Private dashboard</h1>
+    <p>Open it with your private link — the one ending in <code>#key=…</code> — or paste that link here.</p>
+    <label class="sr" for="lock-input">Private link or key</label>
+    <input id="lock-input" type="password" placeholder="Paste your private link" spellcheck="false" autocomplete="off">
+    <button class="btn btn-primary" type="submit">Unlock</button>
+    <p class="lock-err" id="lock-err" role="alert"></p>
+    <p class="lock-note">Everything here is encrypted. Your key never leaves this device.</p>
+  </form>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+(() => {
+"use strict";
+const TOKEN = document.querySelector('meta[name="leadgen-token"]').content;
+const STATIC = document.querySelector('meta[name="leadgen-mode"]').content === "static";
+const KEY_NAME = "ws-dashboard-key";
+const vault = {data: null, key: null, keyBytes: null, loadedAt: 0};
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = (s, r = document) => r.querySelector(s);
+const SERIES = [
+  {key: "emails", label: "Emails sent", color: "var(--s1)", hex: "#338ced"},
+  {key: "sites", label: "Sites published", color: "var(--s2)", hex: "#e76624"},
+  {key: "replies", label: "Replies", color: "var(--s3)", hex: "#00a888"},
+];
+// Funnel ramp, dark to light. Spread evenly over the stages shown (6 without view alerts, 7 with them).
+const ORDINAL = ["#1757ac", "#2370cd", "#338ced", "#4f9cef", "#6aabf1", "#9dc8f7", "#cce3fd"];
+const ordinal = (i, n) => ORDINAL[Math.round(i * (ORDINAL.length - 1) / Math.max(1, n - 1))];
+const STATUS = {
+  new: ["New", ""], qualified: ["In queue", ""], verified: ["Ready to build", ""], phone_only: ["No email · site queued", ""],
+  designed: ["Designed", ""], deployed: ["Site live", "info"], to_text: ["Text them", "info"], texted: ["Texted", "info"],
+  called: ["Called", "info"], contacted: ["Emailed", "info"], followed_up: ["Followed up", "info"],
+  no_response: ["No reply yet", ""], replied: ["Question", "warning"], interested: ["Interested", "good"], won: ["Client", "good"],
+  onboarding: ["Client · onboarding", "good"], delivered: ["Client · live", "good"],
+  lost: ["Not interested", ""], unsubscribed: ["Opted out", ""], bounced: ["Bounced", "serious"], rejected: ["Skipped", ""],
+  failed: ["Failed", "critical"], archived: ["Archived", ""],
+};
+const CLIENT_STATUSES = ["won", "onboarding", "delivered"];
+const REASONS = {has_facebook: "has a Facebook page", has_website: "has a website", has_instagram: "has Instagram",
+  few_reviews: "too few reviews", low_rating: "rating below 4.5", chain: "chain or franchise", too_big: "very large business",
+  not_operational: "closed", duplicate_email: "duplicate email", suppressed: "opted out before", no_contact: "no email or phone number",
+  paid: "says they've paid — check the money arrived, then mark won"};
+const ICON = {
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  check: '<path d="m5 12 4.5 4.5L19 7"/>',
+  skip: '<path d="M5 12h14"/>',
+  site: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  reply: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v3"/>',
+  auto: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+  won: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+  warn: '<path d="M12 4 2 20h20z"/><path d="M12 10v4M12 17v.5"/>',
+  error: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16v.5"/>',
+  status: '<circle cx="12" cy="12" r="3"/>',
+  phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+  open: '<path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>',
+  chat: '<path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"/>',
+  eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  photo: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 8"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>',
+  x: '<path d="M6 6l12 12M18 6 6 18"/>',
+  up: '<path d="M12 19V5M5 12l7-7 7 7"/>', down: '<path d="M12 5v14M19 12l-7 7-7-7"/>',
+  ok: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+  bad: '<circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/>',
+};
+
+let state = {days: "30", chartMode: "total", data: null, leadFilter: "all", search: "", sort: {key: "updated_at", dir: -1}, sig: {}};
+
+/* ---------- tiny DOM helpers (text always via textContent) ---------- */
+function el(tag, props = {}, ...kids) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") node.className = v;
+    else if (k === "text") node.textContent = v;
+    else if (k === "style") node.style.cssText = v;
+    else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else node.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) if (kid !== null && kid !== undefined && kid !== false) node.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  return node;
+}
+const NS = "http://www.w3.org/2000/svg";
+function svg(tag, attrs = {}, ...kids) {
+  const node = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) if (v !== null && v !== undefined) node.setAttribute(k, v);
+  for (const kid of kids.flat()) if (kid) node.append(kid);
+  return node;
+}
+function icon(name, cls) {
+  const s = svg("svg", {viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true", class: cls || null});
+  s.innerHTML = ICON[name] || ICON.status;  // static, trusted icon paths only
+  return s;
+}
+const markSrc = (svgText) => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgText);
+function logoImg(item, size) {
+  const mark = (item.brand && item.brand.mark) || item.mark;
+  if (mark) return el("img", {src: markSrc(mark), alt: "", width: size, height: size});
+  const initials = (item.name || "?").split(/\s+/).filter(w => /^[A-Za-z]/.test(w)).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+  return el("span", {class: "ph", style: `width:${size}px;height:${size}px`, text: initials || "•"});
+}
+function chip(status) {
+  const [label, tone] = STATUS[status] || [status, ""];
+  const kids = [];
+  if (tone === "good") kids.push(icon("ok")); else if (tone === "warning") kids.push(icon("reply"));
+  else if (tone === "serious" || tone === "critical") kids.push(icon("warn"));
+  return el("span", {class: `chip ${tone}`}, kids, label);
+}
+// An owner who says they've paid still needs Cheska to check the transfer before it counts as won.
+const leadChip = (l) => l.status === "interested" && l.reply_category === "paid"
+  ? el("span", {class: "chip warning"}, icon("won"), "Says they've paid") : chip(l.status);
+// Phone links come ready-made from the server (Philippine numbers as +63…); only sms:/tel: ever become hrefs.
+const scheme = (href, prefix) => typeof href === "string" && href.startsWith(prefix) ? href : null;
+const telOf = (l) => scheme(l.tel, "tel:") || (l.phone ? "tel:" + l.phone.replace(/[^\d+]/g, "") : null);
+// Live preview links end in #ws-own: the preview then knows it's you and doesn't count the visit (views.py).
+const ownHref = (url) => /^https?:\/\//.test(url || "") ? url.split("#")[0] + "#ws-own" : url;
+const fmt = {
+  n: (v) => new Intl.NumberFormat("en-US").format(Math.round(v || 0)),
+  compact: (v) => new Intl.NumberFormat("en-US", {notation: "compact", maximumFractionDigits: 1}).format(v || 0),
+  money: (v, sym = "$") => sym + new Intl.NumberFormat("en-US", {maximumFractionDigits: (v || 0) < 100 ? 2 : 0}).format(v || 0),
+  ago(iso) {
+    if (!iso) return "—";
+    const s = (Date.now() - new Date(iso).getTime()) / 1000;
+    if (s < 60) return "just now";
+    if (s < 3600) return `${Math.floor(s / 60)} min ago`;
+    if (s < 86400) return `${Math.floor(s / 3600)} h ago`;
+    const d = Math.floor(s / 86400);
+    return d === 1 ? "yesterday" : `${d} days ago`;
+  },
+  day: (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", {month: "short", day: "numeric"}),
+};
+// Owner view alerts: how often the owner opened their preview (your own visits from here never count).
+const viewsText = (l) => l.views ? `Viewed ${fmt.n(l.views)}× · last ${fmt.ago(l.last_viewed_at)}` : "";
+function viewsLine(l, cls) {
+  if (!l.views) return null;
+  return el("div", {class: `views-line${cls ? " " + cls : ""}`, title: "Times the owner opened their preview. Your own visits from this dashboard aren't counted."},
+    icon("eye"), el("span", {text: viewsText(l)}));
+}
+function countUp(node, to, prefix = "", suffix = "") {
+  const from = Number(node.dataset.v || 0);
+  node.dataset.v = to;
+  if (REDUCED || from === to) { node.textContent = prefix + fmt.n(to) + suffix; return; }
+  const t0 = performance.now(), dur = 900;
+  const step = (t) => {
+    const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    node.textContent = prefix + fmt.n(from + (to - from) * e) + suffix;
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function toast(text) {
+  const t = el("div", {class: "toast", text});
+  $("#toasts").append(t);
+  setTimeout(() => t.remove(), 3600);
+}
+async function post(path, body) {
+  const r = await fetch(path, {method: "POST", headers: {"Content-Type": "application/json", "X-Leadgen-Token": TOKEN}, body: JSON.stringify(body || {})});
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error || `HTTP ${r.status}`);
+  return data;
+}
+
+/* ---------- data access: local server, or the encrypted online snapshot ---------- */
+function b64urlToBytes(text) {
+  let b = text.replace(/-/g, "+").replace(/_/g, "/");
+  while (b.length % 4) b += "=";
+  return Uint8Array.from(atob(b), (c) => c.charCodeAt(0));
+}
+function keyFromText(text) {
+  const m = String(text || "").match(/(?:key=)?([A-Za-z0-9_-]{43})(?![A-Za-z0-9_-])/);
+  return m ? m[1] : null;
+}
+function vaultError(code, message) { return Object.assign(new Error(message), {code}); }
+async function openVault() {
+  const fromHash = keyFromText(location.hash);
+  if (fromHash) {
+    vault.key = fromHash;
+    try { localStorage.setItem(KEY_NAME, fromHash); } catch (e) { /* private browsing */ }
+    history.replaceState(null, "", location.pathname + location.search);  // keep the key out of the address bar
+  }
+  if (!vault.key) { try { vault.key = localStorage.getItem(KEY_NAME); } catch (e) { vault.key = null; } }
+  if (!vault.key) throw vaultError("nokey", "no key");
+  const res = await fetch(`data.bin?t=${Date.now()}`, {cache: "no-store"});
+  if (res.status === 404) throw vaultError("missing", "nothing published yet");
+  if (!res.ok) throw vaultError("network", `HTTP ${res.status}`);
+  const buf = new Uint8Array(await res.arrayBuffer());
+  if (String.fromCharCode(...buf.slice(0, 4)) !== "WSD1") throw vaultError("corrupt", "unexpected file");
+  const keyBytes = b64urlToBytes(vault.key);
+  let plain;
+  try {
+    const k = await crypto.subtle.importKey("raw", keyBytes, "AES-GCM", false, ["decrypt"]);
+    plain = await crypto.subtle.decrypt({name: "AES-GCM", iv: buf.slice(4, 16), additionalData: new TextEncoder().encode("ws-dashboard-v1")}, k, buf.slice(16));
+  } catch (e) { throw vaultError("badkey", "wrong key"); }
+  const text = await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+  vault.data = JSON.parse(text);
+  vault.keyBytes = keyBytes;
+  vault.loadedAt = Date.now();
+  return vault.data;
+}
+const api = {
+  async summary(days) {
+    if (!STATIC) {
+      const r = await fetch(`/api/summary?days=${days}`);
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json();
+    }
+    const b = vault.data;
+    return {...b.shared, ...(b.ranges[days] || b.ranges["30"])};
+  },
+  async lead(id) {
+    if (!STATIC) {
+      const r = await fetch(`/api/lead/${encodeURIComponent(id)}`);
+      return r.ok ? r.json() : null;
+    }
+    const detail = vault.data.details[id];
+    if (detail) return detail;
+    const lead = vault.data.shared.leads.find((x) => x.id === id);
+    return lead ? {...lead, timeline: [], review_list: []} : null;
+  },
+};
+function previewFrame(l) {
+  const f = el("iframe", {tabindex: "-1", "aria-hidden": "true", sandbox: "allow-same-origin", title: `${l.name} preview`});
+  if (!STATIC) { f.src = `/sites/${l.slug}/`; return f; }
+  const html = vault.data && vault.data.thumbs[l.id];
+  if (html) { f.srcdoc = html; return f; }
+  if (l.demo_url && !(state.data && state.data.demo)) { f.src = ownHref(l.demo_url); return f; }
+  return null;
+}
+function siteLink(l, label) {
+  const a = el("a", {class: "btn btn-sm", href: "#", rel: "noopener"}, icon("open"), label);
+  const demo = state.data && state.data.demo;
+  if (!STATIC) { a.href = demo || !l.demo_url ? `/sites/${l.slug}/` : ownHref(l.demo_url); a.target = "_blank"; }
+  else if (!demo && l.demo_url) { a.href = ownHref(l.demo_url); a.target = "_blank"; }
+  else {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      const html = vault.data && vault.data.thumbs[l.id];
+      if (!html) return toast("This sample site isn't included in the snapshot.");
+      window.open(URL.createObjectURL(new Blob([html], {type: "text/html"})), "_blank", "noopener");
+    });
+  }
+  a.addEventListener("click", (e) => e.stopPropagation());
+  return a;
+}
+/* Online, the page has no server: buttons become signed emails the autopilot reads within the hour. */
+async function signCommand(cmd) {
+  const k = await crypto.subtle.importKey("raw", vault.keyBytes, {name: "HMAC", hash: "SHA-256"}, false, ["sign"]);
+  const sig = new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode("ws-cmd:" + cmd)));
+  return Array.from(sig, (b) => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
+}
+// Command format (kept in sync with commands.py): "pause", "resume" or "<action> <ref>".
+async function sendCommand(cmd, what) {
+  const d = state.data;
+  if (d.demo && /^(won|lost|texted|called|publish) /.test(cmd)) { toast("This is sample data — these buttons work once your real businesses appear."); return false; }
+  if (!d.command_to) { toast("Connect the autopilot's email inbox first — commands are sent to it."); return false; }
+  const subject = `[WS ${await signCommand(cmd)}] ${cmd}`;
+  const body = `Sent from your online dashboard. The autopilot will ${what} at its next run (within the hour).`;
+  location.href = `mailto:${d.command_to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  toast(`Your email app opened — send that email and the autopilot will ${what} within the hour.`);
+  return true;
+}
+
+/* ---------- top bar + hero ---------- */
+function renderTop(d) {
+  $("#agency").textContent = d.agency;
+  document.title = `${d.agency} · Autopilot`;
+  $("#demo-badge").hidden = !d.demo;
+  $("#demo-banner").hidden = !d.demo;
+  const a = d.autopilot;
+  const mode = $("#mode-badge");
+  mode.hidden = false;
+  mode.textContent = a.mode === "send" ? "Sending live" : "Draft mode";
+  const missing = a.services.filter(s => !s.ok && !s.optional);
+  const dot = $("#status-dot");
+  dot.className = "dot";
+  let text, extra = "";
+  const next = a.last_tick_at ? Math.max(0, 60 - Math.floor((Date.now() - new Date(a.last_tick_at)) / 60000)) : null;
+  const cloud = a.where === "cloud";  // the hourly runs happen in Google Cloud, not on this Mac
+  $("#setup-btn").hidden = STATIC || !missing.length;
+  if (missing.length) { text = "Needs setup"; extra = STATIC ? "· finish it on your Mac: uv run leadgen setup" : `· add ${missing.map(s => s.name).join(", ")}`; }
+  else if (d.cloud && d.cloud.on_hold) { dot.classList.add("paused"); text = "On hold"; extra = "· a cloud run couldn't save its results — run: uv run leadgen cloud status"; }
+  else if (a.paused) { dot.classList.add("paused"); text = "Paused"; extra = "· nothing will be sent"; }
+  else if ((STATIC || cloud) && a.last_tick_at && Date.now() - new Date(a.last_tick_at) > 150 * 60000) {
+    dot.classList.add("paused"); text = "Not updating";
+    extra = `· last run ${fmt.ago(a.last_tick_at)} — ${cloud ? "check it on your Mac: uv run leadgen cloud status" : "is your Mac asleep?"}`;
+  }
+  else if (a.running) { dot.classList.add("busy"); text = "Working…"; extra = cloud ? "· a run is in progress in Google Cloud" : "· a run is in progress"; }
+  else { dot.classList.add("live"); text = "Online"; extra = (cloud ? "· in Google Cloud " : "") + (a.last_tick_at ? `· last run ${fmt.ago(a.last_tick_at)} · next in ~${next} min` : "· waiting for the first run"); }
+  $("#status-text").textContent = text;
+  $("#status-extra").textContent = extra;
+  const pause = $("#pause-btn");
+  pause.querySelector("span").textContent = a.paused ? "Resume" : "Pause";
+  pause.dataset.paused = a.paused ? "1" : "0";
+  $("#run-btn").hidden = STATIC;
+  $("#run-btn").disabled = a.running || missing.length > 0 && !d.demo;
+  const online = $("#online-btn");
+  online.hidden = STATIC || !(d.online && d.online.link);
+  if (!online.hidden) online.href = d.online.link;
+
+  const h = STATIC ? new Date().getHours() : d.local_hour;  // online: the viewer's own clock
+  $("#greet").textContent = `${h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening"}${d.sender ? ", " + d.sender : ""}.`;
+  const hot = d.hot.length;
+  countUp($("#hero-num"), hot);
+  $("#hero-label").textContent = hot === 1 ? "owner replied and is waiting on you" : "owners replied and are waiting on you";
+  const hv = $("#hero-value");
+  hv.textContent = "";
+  if (hot && d.offer.amount) hv.append("That's about ", el("b", {text: fmt.money(hot * d.offer.amount, d.offer.symbol)}), ` in website sales if they say yes (${d.offer.price} each).`);
+  else if (hot) hv.append("The autopilot answered each one with your offer.");
+  else hv.append(d.views && d.views.week
+    ? `No replies yet, but ${d.views.week} ${d.views.week === 1 ? "owner" : "owners"} opened their preview this week.`
+    : `No replies yet. ${d.statuses.contacted || 0} owners are looking at their sites right now.`);
+  const people = $("#hero-people");
+  people.textContent = "";
+  d.hot.slice(0, 4).forEach(l => people.append(el("button", {class: "person", type: "button", onclick: () => openDrawer(l.id)}, logoImg(l, 24), l.name)));
+
+  const today = d.daily[d.daily.length - 1] || {};
+  countUp($("#t-emails"), a.sent_today);
+  $("#t-meter").style.width = `${Math.min(100, 100 * a.sent_today / Math.max(1, a.cap_today))}%`;
+  $("#t-cap").textContent = `${a.cap_today - a.sent_today > 0 ? a.cap_today - a.sent_today + " left of today's" : "Reached today's"} limit of ${a.cap_today}`;
+  countUp($("#t-sites"), today.sites || 0);
+  countUp($("#t-replies"), today.replies || 0);
+  $("#t-views-row").hidden = !(d.views && d.views.show);
+  countUp($("#t-views"), today.views || 0);
+  $("#t-spend").textContent = fmt.money(a.spend_today);
+  const arc = $("#ring-arc");
+  if (a.last_tick_at && !missing.length) {
+    const done = Math.min(1, (60 - next) / 60);
+    arc.style.strokeDashoffset = String(389.6 * (1 - done));
+    $("#ring-top").textContent = a.paused ? "Paused" : "Next run";
+    $("#ring-mid").textContent = a.paused ? "—" : `${next} min`;
+    $("#ring-bot").textContent = "runs hourly";
+  } else {
+    arc.style.strokeDashoffset = "389.6";
+    $("#ring-top").textContent = "Autopilot";
+    $("#ring-mid").textContent = missing.length ? "Setup" : "Ready";
+    $("#ring-bot").textContent = missing.length ? "keys needed" : "first run soon";
+  }
+}
+
+/* ---------- KPIs ---------- */
+function sparkline(values) {
+  const w = 84, h = 28, max = Math.max(1, ...values), n = values.length;
+  const x = (i) => n <= 1 ? w : (i / (n - 1)) * w, y = (v) => h - 2 - (v / max) * (h - 6);
+  const d = values.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("");
+  return svg("svg", {class: "spark", viewBox: `0 0 ${w} ${h}`, "aria-hidden": "true"},
+    svg("path", {d, fill: "none", stroke: "#4b5263", "stroke-width": "1.6", "stroke-linejoin": "round", "stroke-linecap": "round"}),
+    svg("circle", {cx: x(n - 1), cy: y(values[n - 1] || 0), r: 3.5, fill: "#338ced", stroke: "#12151d", "stroke-width": 2}));
+}
+function renderKpis(d) {
+  const box = $("#kpis");
+  const label = d.range_days ? `vs previous ${d.range_days} days` : "";
+  if (box.children.length !== d.kpis.length) {
+    box.textContent = "";
+    d.kpis.forEach(k => box.append(el("article", {class: "card kpi", "data-key": k.key},
+      el("div", {class: "kpi-label", text: k.label}), el("div", {class: "kpi-value"}), el("div", {class: "kpi-foot"}))));
+  }
+  d.kpis.forEach((k, i) => {
+    const card = box.children[i];
+    countUp(card.querySelector(".kpi-value"), k.value);
+    const foot = card.querySelector(".kpi-foot");
+    foot.textContent = "";
+    const diff = k.value - (k.prev || 0);
+    let delta;
+    if (k.note) delta = el("span", {class: "kpi-note", text: k.note});
+    else if (!d.range_days) delta = el("span", {class: "kpi-note", text: "all time"});
+    else if (diff === 0) delta = el("span", {class: "delta flat", title: label, text: "No change"});
+    else delta = el("span", {class: `delta ${diff > 0 ? "up-good" : "down-bad"}`, title: label}, icon(diff > 0 ? "up" : "down"), `${diff > 0 ? "+" : ""}${fmt.n(diff)}`);
+    foot.append(delta);
+    if (k.spark && k.spark.length > 1) foot.append(sparkline(k.spark));
+  });
+}
+
+/* ---------- momentum chart (crosshair + tooltip + table twin) ---------- */
+function chartSeries(d) {
+  const rows = d.daily;
+  return SERIES.map(s => {
+    let run = 0;
+    const values = rows.map(r => state.chartMode === "total" ? (run += r[s.key]) : r[s.key]);
+    return {...s, values};
+  });
+}
+function renderChart(d) {
+  const host = $("#chart");
+  host.textContent = "";
+  const rows = d.daily, series = chartSeries(d);
+  $("#chart-sub").textContent = state.chartMode === "total" ? "Running totals over the selected range" : "Per day over the selected range";
+  const legend = $("#chart-legend");
+  legend.textContent = "";
+  series.forEach(s => legend.append(el("span", {}, el("i", {style: `background:${s.hex}`}), s.label)));
+
+  const W = 760, H = 300, m = {l: 40, r: 118, t: 16, b: 30};
+  const iw = W - m.l - m.r, ih = H - m.t - m.b, n = rows.length;
+  const maxV = Math.max(1, ...series.flatMap(s => s.values));
+  const step = niceStep(maxV / 4), top = Math.ceil(maxV / step) * step;
+  const x = (i) => m.l + (n <= 1 ? iw : (i / (n - 1)) * iw), y = (v) => m.t + ih - (v / top) * ih;
+  const root = svg("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${state.chartMode === "total" ? "Running totals" : "Daily counts"} of emails, sites and replies`});
+  for (let v = 0; v <= top + 1e-9; v += step) {
+    root.append(svg("line", {x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: v === 0 ? "#3a404d" : "#222733", "stroke-width": 1}));
+    const t = svg("text", {x: m.l - 10, y: y(v) + 4, "text-anchor": "end", fill: "#8a909c", "font-size": 11, style: "font-variant-numeric:tabular-nums"});
+    t.textContent = fmt.n(v);
+    root.append(t);
+  }
+  const every = Math.max(1, Math.ceil(n / 6));
+  rows.forEach((r, i) => {
+    if (i % every && i !== n - 1) return;
+    if (i !== n - 1 && n - 1 - i < every * .6) return;
+    const t = svg("text", {x: x(i), y: H - 8, "text-anchor": i === n - 1 ? "end" : "middle", fill: "#8a909c", "font-size": 11});
+    t.textContent = i === n - 1 ? "Today" : fmt.day(r.date);
+    root.append(t);
+  });
+  const ends = [];
+  series.forEach(s => {
+    const d2 = s.values.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("");
+    const path = svg("path", {d: d2, fill: "none", stroke: s.hex, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round"});
+    root.append(path);
+    if (!REDUCED) {
+      const len = 4000;
+      path.style.strokeDasharray = len; path.style.strokeDashoffset = len;
+      path.getBoundingClientRect();
+      requestAnimationFrame(() => { path.style.transition = "stroke-dashoffset 1.3s cubic-bezier(.2,.8,.2,1)"; path.style.strokeDashoffset = 0; });
+    }
+    const last = s.values[n - 1] || 0;
+    root.append(svg("circle", {cx: x(n - 1), cy: y(last), r: 4.5, fill: s.hex, stroke: "#12151d", "stroke-width": 2}));
+    ends.push({s, y: y(last), v: last});
+  });
+  // Direct end labels with simple collision avoidance (leader lines when nudged).
+  ends.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 16) ends[i].ly = (ends[i - 1].ly ?? ends[i - 1].y) + 16;
+  ends.forEach(e => {
+    const ly = e.ly ?? e.y;
+    if (e.ly) root.append(svg("path", {d: `M${x(n - 1) + 6},${e.y} L${x(n - 1) + 14},${ly}`, stroke: "#3a404d", fill: "none"}));
+    const t = svg("text", {x: x(n - 1) + 16, y: ly + 4, fill: "#eef0f4", "font-size": 12, "font-weight": 600});
+    t.textContent = `${fmt.n(e.v)} `;
+    const t2 = svg("tspan", {fill: "#a3a9b5", "font-weight": 400});
+    t2.textContent = e.s.label.toLowerCase();
+    t.append(t2);
+    root.append(t);
+  });
+  // Crosshair + tooltip: snaps to the nearest day; lists every series.
+  const cross = svg("line", {y1: m.t, y2: m.t + ih, stroke: "#5a6170", "stroke-width": 1, opacity: 0});
+  const dots = series.map(s => svg("circle", {r: 4.5, fill: s.hex, stroke: "#12151d", "stroke-width": 2, opacity: 0}));
+  root.append(cross, ...dots);
+  const hit = svg("rect", {x: m.l, y: m.t, width: iw, height: ih, fill: "transparent", tabindex: 0, "aria-label": "Chart values, use arrow keys"});
+  root.append(hit);
+  const tip = el("div", {class: "tooltip", role: "tooltip"});
+  host.append(root, tip);
+  let idx = n - 1;
+  const show = (i) => {
+    idx = Math.max(0, Math.min(n - 1, i));
+    const px = x(idx);
+    cross.setAttribute("x1", px); cross.setAttribute("x2", px); cross.setAttribute("opacity", 1);
+    series.forEach((s, k) => { dots[k].setAttribute("cx", px); dots[k].setAttribute("cy", y(s.values[idx])); dots[k].setAttribute("opacity", 1); });
+    tip.textContent = "";
+    tip.append(el("div", {class: "t-date", text: idx === n - 1 ? "Today" : fmt.day(rows[idx].date)}));
+    series.forEach(s => tip.append(el("div", {class: "t-row"}, el("span", {class: "t-key"}, el("i", {style: `background:${s.hex}`}), s.label), el("b", {class: "tnum", text: fmt.n(s.values[idx])}))));
+    const scale = root.getBoundingClientRect().width / W;
+    const left = px * scale + 8;
+    tip.style.left = `${Math.min(left + 14, root.getBoundingClientRect().width - 190)}px`;
+    tip.style.top = `${m.t * scale + 10}px`;
+    tip.classList.add("on");
+  };
+  const hide = () => { cross.setAttribute("opacity", 0); dots.forEach(c => c.setAttribute("opacity", 0)); tip.classList.remove("on"); };
+  hit.addEventListener("pointermove", (ev) => {
+    const r = root.getBoundingClientRect(), sx = (ev.clientX - r.left) * (W / r.width);
+    show(Math.round(((sx - m.l) / iw) * (n - 1)));
+  });
+  hit.addEventListener("pointerleave", hide);
+  hit.addEventListener("focus", () => show(idx));
+  hit.addEventListener("blur", hide);
+  hit.addEventListener("keydown", (ev) => { if (ev.key === "ArrowLeft") show(idx - 1); if (ev.key === "ArrowRight") show(idx + 1); });
+
+  const tbl = el("table", {class: "data"});
+  tbl.append(el("thead", {}, el("tr", {}, el("th", {text: "Day"}), ...series.map(s => el("th", {class: "num", text: s.label})))));
+  const body = el("tbody");
+  rows.slice().reverse().forEach((r, j) => {
+    const i = n - 1 - j;
+    body.append(el("tr", {}, el("td", {text: i === n - 1 ? "Today" : fmt.day(r.date)}), ...series.map(s => el("td", {class: "num", text: fmt.n(s.values[i])}))));
+  });
+  tbl.append(body);
+  $("#chart-table").textContent = "";
+  $("#chart-table").append(tbl);
+}
+function niceStep(raw) {
+  const p = Math.pow(10, Math.floor(Math.log10(Math.max(raw, 1e-9))));
+  const f = raw / p;
+  return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p;
+}
+
+/* ---------- funnel (ordinal ramp) ---------- */
+function renderFunnel(d) {
+  const box = $("#funnel");
+  box.textContent = "";
+  const max = Math.max(1, d.funnel[0].value);
+  d.funnel.forEach((f, i) => {
+    const prev = i ? d.funnel[i - 1].value : null;
+    const conv = prev ? `${Math.round(100 * f.value / Math.max(1, prev))}% of previous` : "";
+    const bar = el("div", {class: "f-bar", style: `background:${ordinal(i, d.funnel.length)}`});
+    const row = el("div", {class: "f-row", tabindex: 0, title: `${f.label}: ${fmt.n(f.value)}${conv ? " (" + conv + ")" : ""}`},
+      el("div", {class: "f-label", text: f.label}), el("div", {class: "f-conv", text: conv}),
+      el("div", {class: "f-track"}, bar, el("span", {class: "f-val tnum", text: fmt.n(f.value)})));
+    box.append(row);
+    requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.width = `calc(${(82 * f.value / max).toFixed(2)}% )`; }));
+  });
+}
+
+/* ---------- replies ---------- */
+function renderHot(d) {
+  const box = $("#hot");
+  box.textContent = "";
+  if (!d.hot.length) { box.append(el("div", {class: "card empty", text: "No replies yet. They'll show up here the moment an owner writes back."})); return; }
+  d.hot.forEach(l => {
+    const actions = el("div", {class: "actions"},
+      siteLink(l, "Site"),
+      l.email ? el("a", {class: "btn btn-sm", href: `mailto:${l.email}`, onclick: (e) => e.stopPropagation()}, icon("mail"), "Email") : null,
+      telOf(l) ? el("a", {class: "btn btn-sm", href: telOf(l), onclick: guardDemo}, icon("phone"), "Call") : null,
+      el("button", {class: "btn btn-sm btn-primary", type: "button", onclick: (e) => { e.stopPropagation(); setStatus(l, "won", `${l.name} marked as a client 🎉`); }}, icon("won"), "Won"));
+    box.append(el("article", {class: "card hot", tabindex: 0, onclick: () => openDrawer(l.id), onkeydown: (e) => e.key === "Enter" && openDrawer(l.id)},
+      el("div", {class: "who"}, logoImg(l, 42), el("div", {}, el("b", {text: l.name}), el("span", {text: `${l.city || ""} · ${l.rating ?? "–"}★ (${fmt.n(l.reviews)})`}))),
+      el("div", {class: "quote", text: `“${(l.reply_excerpt || "").trim()}”`}),
+      viewsLine(l),
+      el("div", {class: "hot-meta"}, leadChip(l), el("span", {text: `replied ${fmt.ago(l.replied_at)}`})),
+      actions));
+  });
+}
+
+/* ---------- Text & call: businesses with no public email ---------- */
+// sms: links fill in the text differently per phone (iPhone/Mac "&body=", Android "?body="); the server
+// builds all three and this picks one. Nothing is ever sent from here: Cheska presses send herself.
+const UA = navigator.userAgent || "";
+const PLATFORM = /iPad|iPhone|iPod|Macintosh/.test(UA) ? "ios" : /Android/i.test(UA) ? "android" : "any";
+const smsOf = (call) => call && call.sms ? scheme(call.sms[PLATFORM] || call.sms.any, "sms:") : null;
+const DONE = {texted: "Texted", called: "Called", lost: "Not interested", won: "Won"};
+function guardDemo(e) {
+  e.stopPropagation();
+  if (state.data && state.data.demo) { e.preventDefault(); toast("Sample data: this number is made up. On your real list, this opens your Messages or Phone app."); }
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); toast("Copied. You can paste it into Viber, WhatsApp or Messenger too."); }
+  catch (err) { toast("Couldn't copy here. Press and hold the text to copy it."); }
+}
+// Online, a button sends an email the autopilot applies within the hour; until then the card says so.
+const PENDING_KEY = "ws-pending";
+function readPending() { try { return JSON.parse(localStorage.getItem(PENDING_KEY) || "{}") || {}; } catch (e) { return {}; } }
+function writePending(all) { try { localStorage.setItem(PENDING_KEY, JSON.stringify(all)); } catch (e) { /* private browsing */ } }
+function rememberPending(l, action) {
+  const all = readPending();
+  all[l.id] = {action, status: l.status, touch: l.last_touch || (l.call && l.call.last_touch) || null, at: Date.now()};
+  writePending(all);
+}
+function pendingFor(l) {
+  if (!STATIC) return null;
+  const all = readPending(), p = all[l.id];
+  if (!p) return null;
+  if (Date.now() - p.at > 3 * 3600000 || p.status !== l.status || p.touch !== (l.last_touch || null)) { delete all[l.id]; writePending(all); return null; }
+  return p;
+}
+function markLead(l, status) {
+  if (status === "lost" && !confirm(`Mark ${l.name} as not interested? They won't be texted, called or emailed again.`)) return;
+  const done = {texted: `Noted: you texted ${l.name}.`, called: `Noted: you called ${l.name}.`,
+    lost: `${l.name} marked as not interested`, won: `${l.name} marked as a client 🎉`};
+  setStatus(l, status, done[status]);
+}
+function callCard(l) {
+  const due = l.group === "followup", opened = l.group === "opened", pend = pendingFor(l), sms = smsOf(l), tel = telOf(l);
+  const badge = pend ? el("span", {class: "chip info"}, `${DONE[pend.action]} · updating`)
+    : opened ? null  // said by the full-width "Opened it — call now" line under the name
+    : due ? el("span", {class: "chip warning"}, icon("reply"), "Follow up")
+    : l.status === "to_text" ? el("span", {class: "chip info"}, "Text them")
+    : el("span", {class: "chip"}, `${l.status === "called" ? "Called" : "Texted"} ${fmt.ago(l.last_touch)}`);
+  // Their text is the follow-up once you've texted them; the main button is quieter while you wait for news.
+  const go = el("div", {class: "call-go"}), main = l.group === "waiting" ? "btn" : "btn btn-primary";
+  const callFirst = opened && tel;  // they're looking at it right now: call
+  const textBtn = sms ? el("a", {class: callFirst ? "btn" : main, href: sms, onclick: guardDemo}, icon("chat"), l.status === "texted" ? "Text a follow-up" : "Text the link") : null;
+  const callBtn = tel ? el("a", {class: callFirst || !sms ? main : "btn", href: tel, onclick: guardDemo}, icon("phone"), callFirst ? "Call now" : "Call") : null;
+  go.append(...(callFirst ? [callBtn, textBtn] : [textBtn, callBtn]).filter(Boolean));
+  return el("article", {class: `card call${due ? " due" : ""}${opened ? " opened" : ""}${pend ? " pending" : ""}`, "data-id": l.id},
+    el("div", {class: "call-top"},
+      el("div", {class: "who", role: "button", tabindex: 0, title: "Details", style: "cursor:pointer",
+        onclick: () => openDrawer(l.id), onkeydown: (e) => e.key === "Enter" && openDrawer(l.id)}, logoImg(l, 42), el("div", {}, el("b", {text: l.name}),
+        el("span", {text: [l.city, l.rating != null ? `${l.rating}★ (${fmt.n(l.reviews)})` : null].filter(Boolean).join(" · ")}))),
+      badge),
+    opened && !pend ? el("div", {class: "call-cue"}, icon("eye"), "Opened it — call now") : null,
+    el("div", {class: "call-line"}, icon("phone"), el("span", {class: "tnum", text: l.phone || "No number"}), l.landline ? el("span", {text: "· landline"}) : null),
+    viewsLine(l, "call-line"),
+    l.demo_url ? el("div", {class: "call-line"}, siteLink(l, "Preview"), el("span", {class: "url", text: l.demo_url.replace(/^https?:\/\//, "")})) : null,
+    go,
+    l.landline ? el("p", {class: "call-note", text: "Landlines can't get texts. Call, and if they'd like the link, ask for a mobile number and use Copy text."}) : null,
+    pend ? el("p", {class: "call-note", text: "Update emailed to the autopilot. It shows here after its next run (within the hour)."}) : null,
+    l.message ? el("details", {class: "call-more"}, el("summary", {text: l.status === "texted" ? "The follow-up text" : "The text"}),
+      el("div", {class: "call-msg", text: l.message}),
+      el("button", {class: "btn btn-sm", type: "button", onclick: () => copyText(l.message)}, "Copy text")) : null,
+    el("details", {class: "call-more"}, el("summary", {text: "Call script"}),
+      el("ol", {class: "call-script"}, (l.script || []).map(s => el("li", {text: s})))),
+    el("div", {class: "actions call-acts"}, ["texted", "called", "lost", "won"].map(s =>
+      el("button", {class: `btn btn-sm${s === "won" ? " btn-primary" : ""}`, type: "button", disabled: Boolean(pend), onclick: () => markLead(l, s)},
+        s === "won" ? icon("won") : null, DONE[s]))));
+}
+function renderCalls(d) {
+  const c = d.calls || {items: [], to_text: 0, followup: 0, waiting: 0, queued: 0};
+  const h = STATIC ? new Date().getHours() : d.local_hour;
+  const late = h < 9 || h >= 20;
+  const sig = c.items.map(l => [l.id, l.status, l.last_touch, l.group, l.views, l.last_viewed_at, pendingFor(l) ? 1 : 0].join(":")).join("|") + `|${c.queued}|${late}|${d.demo}`;
+  if (state.sig.calls === sig) return;  // keep open "The text" / "Call script" panels open between refreshes
+  state.sig.calls = sig;
+  const now = c.items.filter(l => l.group !== "waiting"), later = c.items.filter(l => l.group === "waiting");
+  const bar = $("#calls-bar");
+  bar.textContent = "";
+  if (c.opened) bar.append(el("span", {class: "chip opened"}, icon("eye"), `${c.opened} opened their preview — call now`));
+  if (c.followup) bar.append(el("span", {class: "chip warning"}, `${c.followup} to follow up`));
+  bar.append(el("span", {class: `chip${c.to_text ? " info" : ""}`}, `${c.to_text} to text`));
+  if (c.waiting) bar.append(el("span", {class: "chip"}, `${c.waiting} waiting for news`));
+  if (c.queued) bar.append(el("span", {class: "chip"}, c.backlog_full ? `${c.queued} more queued · paused until you catch up` : `${c.queued} getting a preview soon`));
+  if (late) bar.append(el("span", {class: "chip"}, "After hours: texts are best sent 9am–8pm"));
+  const btn = $("#calls-btn"), todo = c.to_text + c.followup + (c.opened || 0);
+  btn.hidden = !todo;
+  btn.textContent = `Text & call (${todo})`;
+  const grid = $("#call-grid");
+  grid.textContent = "";
+  if (!now.length) grid.append(el("div", {class: "card empty", text: later.length
+    ? "All caught up. The businesses you've texted or called are below; you'll be reminded to follow up."
+    : "Nothing to text yet. When a business has no public email, its preview lands here for you to text or call."}));
+  now.forEach(l => grid.append(callCard(l)));
+  $("#calls-later").hidden = !later.length;
+  $("#calls-later-title").textContent = `Waiting for news (${later.length}): you'll be reminded to follow up after a few days`;
+  const lg = $("#calls-later-grid");
+  lg.textContent = "";
+  later.forEach(l => lg.append(callCard(l)));
+}
+
+/* ---------- Clients: everyone marked won, until their own web address works ---------- */
+const httpsOnly = (url) => typeof url === "string" && /^https:\/\//.test(url) ? url : null;
+// A client's finished site: the live one once published. Before that (and for sample data), the Mac's
+// dashboard shows how it will look; the online copy can't (it has no server).
+function finalLink(l, label) {
+  const live = httpsOnly(l.final_url), demo = state.data && state.data.demo;
+  const stop = (e) => e.stopPropagation();
+  if (!STATIC && (demo || !live) && l.slug) {
+    return el("a", {class: "btn btn-sm", href: `/finals/${encodeURIComponent(l.slug)}/`, target: "_blank", rel: "noopener", onclick: stop},
+      icon("open"), live ? label : "Preview it");
+  }
+  if (!demo && live) return el("a", {class: "btn btn-sm", href: live, target: "_blank", rel: "noopener", onclick: stop}, icon("open"), label);
+  return el("button", {class: "btn btn-sm", type: "button", onclick: (e) => {
+    stop(e);
+    toast(demo ? "This sample site isn't included in the online snapshot." : "Not published yet: it goes live at the next run, or tap Publish.");
+  }}, icon("open"), live ? label : "Preview it");
+}
+async function publishFinal(l) {
+  if (STATIC) {
+    const sent = await sendCommand(`publish ${l.ref}`, COMMAND_WHAT.publish.replace("NAME", () => l.name));
+    const item = ((state.data.clients || {}).items || []).find((x) => x.id === l.id) || l;
+    if (sent) { rememberPending(item, "publish"); state.sig.clients = null; renderClients(state.data); }
+    return;
+  }
+  try { const res = await post(`/api/lead/${encodeURIComponent(l.id)}/publish`, {}); toast(res.message || "Publishing…"); closeDrawer(); await load(true); }
+  catch (err) { toast(err.message); }
+}
+function dnsRecord(record) {
+  return el("dl", {class: "dns", "aria-label": "DNS record for their web address"},
+    el("dt", {text: "Type"}), el("dd", {text: record.type}), el("dt", {text: "Name"}), el("dd", {text: record.name}),
+    el("dt", {text: "Value"}), el("dd", {text: record.value}));
+}
+function clientText(text, sms) {
+  return el("details", {class: "call-more"}, el("summary", {text: "The text to send them"}), el("div", {class: "call-msg", text}),
+    el("div", {style: "display:flex;flex-wrap:wrap;gap:6px;margin:0 12px 12px"},
+      sms ? el("a", {class: "btn btn-sm", href: sms, onclick: guardDemo}, icon("chat"), "Text it") : null,
+      el("button", {class: "btn btn-sm", type: "button", onclick: () => copyText(text)}, "Copy text")));
+}
+function clientCard(l) {
+  const pend = pendingFor(l), live = httpsOnly(l.final_url), dom = l.domain || {}, tel = telOf(l);
+  const sms = l.client_sms ? scheme(l.client_sms[PLATFORM] || l.client_sms.any, "sms:") : null;
+  const tone = l.stage === "delivered" ? "good" : l.stage === "won" ? "info" : "warning";
+  const badge = pend ? el("span", {class: "chip info"}, "Publishing · updating")
+    : el("span", {class: `chip ${tone}`}, l.stage === "delivered" ? icon("ok") : null, l.stage_label);
+  const quote = l.last_message && l.last_message.text ? l.last_message.text.trim() : "";
+  return el("article", {class: `card client${l.stage === "delivered" ? " live" : ""}${pend ? " pending" : ""}`, "data-id": l.id},
+    el("div", {class: "call-top"},
+      el("div", {class: "who", role: "button", tabindex: 0, title: "Details", style: "cursor:pointer",
+        onclick: () => openDrawer(l.id), onkeydown: (e) => e.key === "Enter" && openDrawer(l.id)}, logoImg(l, 42),
+        el("div", {}, el("b", {text: l.name}), el("span", {text: [l.city, l.niche].filter(Boolean).join(" · ")}))),
+      badge),
+    el("p", {class: "client-next", text: l.next}),
+    el("div", {class: "client-line"}, icon("site"), live
+      ? el("span", {class: "url", text: live.replace(/^https:\/\//, "")}) : el("span", {class: "txt", text: "Finished site not published yet"})),
+    el("div", {class: "client-line"}, icon("photo"), el("span", {class: "txt", text: l.photos ? `${l.photos} photo${l.photos === 1 ? "" : "s"} from them` : "No photos from them yet"})),
+    el("div", {class: "client-line"}, icon("globe"), el("span", {class: "txt", text: dom.name ? `${dom.name} · ${dom.label}` : "Free address: no own domain yet"})),
+    quote ? el("div", {class: "quote", text: `“${quote.length > 240 ? quote.slice(0, 240) + "…" : quote}”`}) : null,
+    l.client_text ? clientText(l.client_text, sms) : null,
+    pend ? el("p", {class: "call-note", text: "Sent to the autopilot. The card updates after its next run."}) : null,
+    el("div", {class: "client-acts"},
+      finalLink(l, "Open site"),
+      el("button", {class: `btn btn-sm${live ? "" : " btn-primary"}`, type: "button", disabled: Boolean(pend),
+        onclick: (e) => { e.stopPropagation(); publishFinal(l); }}, icon("site"), live ? "Publish again" : "Publish final site now"),
+      l.email ? el("a", {class: "btn btn-sm", href: `mailto:${l.email}`, onclick: (e) => e.stopPropagation()}, icon("mail"), "Email") : null,
+      tel ? el("a", {class: "btn btn-sm", href: tel, onclick: guardDemo}, icon("phone"), "Call") : null));
+}
+function renderClients(d) {
+  const c = d.clients || {items: [], total: 0, live: 0, onboarding: 0, domains_waiting: 0, projects: 0, project_limit: 100};
+  const sig = c.items.map(l => [l.id, l.status, l.photos, l.final_url, (l.domain || {}).label, l.publish_pending, l.last_touch,
+    (l.last_message || {}).at, l.next, pendingFor(l) ? 1 : 0].join(":")).join("|") + `|${d.demo}`;
+  if (state.sig.clients === sig) return;  // keep an open "text to send" panel open between refreshes
+  state.sig.clients = sig;
+  const btn = $("#clients-btn");
+  btn.hidden = !c.total;
+  btn.textContent = `Clients (${c.total})`;
+  const bar = $("#clients-bar");
+  bar.textContent = "";
+  if (c.total) {
+    bar.append(el("span", {class: `chip${c.live ? " good" : ""}`}, `${c.live} live`));
+    if (c.onboarding) bar.append(el("span", {class: "chip warning"}, `${c.onboarding} getting started`));
+    if (c.domains_waiting) bar.append(el("span", {class: "chip"}, `${c.domains_waiting} web address${c.domains_waiting === 1 ? "" : "es"} waiting for DNS`));
+    if (c.projects >= c.project_limit - 10) bar.append(el("span", {class: "chip serious"}, `${c.projects} of ${c.project_limit - 1} free Cloudflare sites used`));
+  }
+  const grid = $("#client-grid");
+  grid.textContent = "";
+  if (!c.items.length) {
+    grid.append(el("div", {class: "card empty", text: "No clients yet. Mark a business won and it appears here: their photos, their finished website and their own web address."}));
+    return;
+  }
+  c.items.forEach(l => grid.append(clientCard(l)));
+}
+
+/* ---------- gallery with live, lazy iframe thumbnails ---------- */
+const thumbObserver = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    const box = en.target;
+    thumbObserver.unobserve(box);
+    const lead = state.data && state.data.sites.find((x) => x.id === box.dataset.id);
+    const frame = lead && previewFrame(lead);
+    if (!frame) return;
+    frame.loading = "lazy";
+    frame.addEventListener("load", () => frame.classList.add("loaded"));
+    box.append(frame);
+    fitThumb(box);
+  });
+}, {rootMargin: "200px"}) : null;
+function fitThumb(box) {
+  const f = box.querySelector("iframe");
+  if (f) f.style.transform = `scale(${box.clientWidth / 1280})`;
+}
+addEventListener("resize", () => document.querySelectorAll(".thumb").forEach(fitThumb));
+function renderGallery(d) {
+  const sig = d.sites.map(s => s.id + s.status + (s.views || 0)).join("|");
+  if (state.sig.gallery === sig) return;
+  state.sig.gallery = sig;
+  const box = $("#gallery");
+  box.textContent = "";
+  $("#sites-sub").textContent = `${d.sites_total} preview ${d.sites_total === 1 ? "site" : "sites"} live. Click one for the details.`;
+  if (!d.sites.length) { box.append(el("div", {class: "card empty", text: "Sites appear here as soon as the autopilot publishes them."})); return; }
+  d.sites.forEach(l => {
+    const bg = /^#[0-9a-f]{6}$/i.test(l.brand?.colors?.[0] || "") ? l.brand.colors[0] : "#1d2230";
+    const thumb = el("div", {class: "thumb", "data-id": l.id}, el("div", {class: "thumb-ph", style: `background:${bg}`}, logoImg(l, 58)), el("div", {class: "browser"}, el("i"), el("i"), el("i")));
+    const sw = el("div", {class: "swatches", "aria-hidden": "true"});
+    (l.brand?.colors || []).forEach(c => sw.append(el("i", {style: `background:${/^#[0-9a-f]{6}$/i.test(c) ? c : "#333"}`})));
+    box.append(el("article", {class: "card site", tabindex: 0, onclick: () => openDrawer(l.id), onkeydown: (e) => e.key === "Enter" && openDrawer(l.id), "aria-label": `${l.name} preview site`},
+      thumb,
+      el("div", {class: "site-body"}, logoImg(l, 34),
+        el("div", {class: "nm"}, el("b", {text: l.name}), el("div", {class: "url", text: (l.demo_url || "").replace(/^https?:\/\//, "")}), viewsLine(l)),
+        el("div", {style: "display:grid;justify-items:end;gap:6px"}, chip(l.status), sw))));
+    if (thumbObserver) thumbObserver.observe(thumb);
+  });
+}
+
+/* ---------- map (drawn in SVG from real coordinates; no tile servers) ---------- */
+const GROUPS = [
+  {key: "live", label: "Site live / contacted", color: "#338ced", statuses: ["deployed", "to_text", "texted", "called", "contacted", "followed_up", "no_response", "designed"]},
+  {key: "hot", label: "Replied or client", color: "#e76624", statuses: ["replied", "interested", ...CLIENT_STATUSES]},
+  {key: "queue", label: "In queue", color: "#00a888", statuses: ["phone_only", "verified", "qualified", "new"]},
+];
+function groupOf(status) { return GROUPS.find(g => g.statuses.includes(status)); }
+function renderMap(d) {
+  const pts = d.leads.filter(l => l.lat && l.lng);
+  const sig = pts.map(p => p.id + p.status).join("|");
+  if (state.sig.map === sig) return;
+  state.sig.map = sig;
+  const legend = $("#map-legend");
+  legend.textContent = "";
+  GROUPS.forEach(g => legend.append(el("span", {}, el("i", {style: `background:${g.color}`}), `${g.label} (${pts.filter(p => g.statuses.includes(p.status)).length})`)));
+  legend.append(el("span", {}, el("i", {style: "background:#4b5263"}), `Skipped (${pts.filter(p => !groupOf(p.status)).length})`));
+  $("#map-sub").textContent = `${pts.length} businesses found so far`;
+  const host = $("#map");
+  host.textContent = "";
+  if (!pts.length) { host.append(el("div", {class: "empty", style: "padding-top:170px", text: "Businesses appear here as soon as the first search runs."})); return; }
+  const W = 820, H = 430, pad = 56;
+  const lats = pts.map(p => p.lat), lngs = pts.map(p => p.lng);
+  let [minLat, maxLat, minLng, maxLng] = [Math.min(...lats), Math.max(...lats), Math.min(...lngs), Math.max(...lngs)];
+  const k = Math.cos(((minLat + maxLat) / 2) * Math.PI / 180);
+  let spanX = Math.max((maxLng - minLng) * k, 0.01), spanY = Math.max(maxLat - minLat, 0.01);
+  const scale = Math.min((W - 2 * pad) / spanX, (H - 2 * pad) / spanY);
+  const ox = (W - spanX * scale) / 2, oy = (H - spanY * scale) / 2;
+  const px = (lng) => ox + (lng - minLng) * k * scale, py = (lat) => H - oy - (lat - minLat) * scale;
+  const root = svg("svg", {viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "xMidYMid meet", role: "img", "aria-label": "Businesses plotted by location"});
+  const defs = svg("defs", {}, svg("pattern", {id: "mapdots", width: 18, height: 18, patternUnits: "userSpaceOnUse"}, svg("circle", {cx: 1, cy: 1, r: 1, fill: "rgba(255,255,255,.07)"})));
+  root.append(defs, svg("rect", {width: W, height: H, fill: "url(#mapdots)"}));
+  // City clusters: soft halo + label at the centroid.
+  const cities = {};
+  pts.forEach(p => { const c = p.city || "Other"; (cities[c] ||= []).push(p); });
+  Object.entries(cities).forEach(([name, list]) => {
+    const cx = list.reduce((a, p) => a + px(p.lng), 0) / list.length, cy = list.reduce((a, p) => a + py(p.lat), 0) / list.length;
+    const r = Math.max(46, Math.max(...list.map(p => Math.hypot(px(p.lng) - cx, py(p.lat) - cy))) + 18);
+    root.append(svg("circle", {cx, cy, r, fill: "rgba(51,140,237,.045)", stroke: "rgba(255,255,255,.08)", "stroke-dasharray": "2 5"}));
+    const label = svg("text", {x: cx, y: cy - r - 10, "text-anchor": "middle", class: "city"});
+    label.textContent = name;
+    const count = svg("tspan", {class: "city-n", dx: 6});
+    count.textContent = `${list.length}`;
+    label.append(count);
+    root.append(label);
+  });
+  const tip = el("div", {class: "map-tip", role: "tooltip"});
+  const sorted = pts.slice().sort((a, b) => (groupOf(a.status) ? 1 : 0) - (groupOf(b.status) ? 1 : 0));
+  sorted.forEach((p, i) => {
+    const g = groupOf(p.status), x = px(p.lng), y = py(p.lat);
+    const dot = svg("circle", {cx: x, cy: y, r: g ? 5.5 : 3.5, fill: g ? g.color : "#4b5263", stroke: "#0e1118", "stroke-width": 2, class: "pt"});
+    if (!REDUCED) { dot.style.opacity = 0; dot.style.transition = `opacity .5s ${Math.min(i, 60) * 12}ms`; requestAnimationFrame(() => requestAnimationFrame(() => { dot.style.opacity = 1; })); }
+    const hit = svg("circle", {cx: x, cy: y, r: 12, class: "hit", tabindex: 0, "aria-label": `${p.name}, ${(STATUS[p.status] || [p.status])[0]}`});
+    const show = () => {
+      dot.setAttribute("r", g ? 8 : 5.5);
+      tip.textContent = "";
+      tip.append(el("b", {text: p.name}), el("span", {class: "muted", text: `${(STATUS[p.status] || [p.status])[0]} · ${p.rating ?? "–"}★ · ${p.city || ""}`}));
+      const r = root.getBoundingClientRect(), s = r.width / W;
+      const sx = Math.min(r.width - 250, Math.max(8, x * (r.height / H > s ? s : r.height / H) + (r.width - W * Math.min(s, r.height / H)) / 2 + 12));
+      tip.style.left = `${sx}px`;
+      tip.style.top = `${Math.max(8, y * Math.min(s, r.height / H) + (r.height - H * Math.min(s, r.height / H)) / 2 - 54)}px`;
+      tip.classList.add("on");
+    };
+    const hide = () => { dot.setAttribute("r", g ? 5.5 : 3.5); tip.classList.remove("on"); };
+    hit.addEventListener("pointerenter", show); hit.addEventListener("pointerleave", hide);
+    hit.addEventListener("focus", show); hit.addEventListener("blur", hide);
+    hit.addEventListener("click", () => openDrawer(p.id));
+    hit.addEventListener("keydown", (e) => e.key === "Enter" && openDrawer(p.id));
+    root.append(dot, hit);
+  });
+  host.append(root, tip);
+}
+
+/* ---------- feed ---------- */
+function renderFeed(d) {
+  const sig = d.feed.slice(0, 3).map(f => f.at + f.text).join("|");
+  if (state.sig.feed === sig) return;
+  state.sig.feed = sig;
+  const box = $("#feed");
+  box.textContent = "";
+  if (!d.feed.length) { box.append(el("div", {class: "empty", text: "Activity appears here as the autopilot works."})); return; }
+  d.feed.forEach((f, i) => {
+    const ico = el("div", {class: "feed-ico"}, icon(f.icon));
+    if (f.icon === "won") ico.style.cssText = "background:rgba(10,172,35,.14);color:var(--good-text)";
+    if (f.icon === "reply") ico.style.cssText = "background:rgba(251,179,21,.12);color:var(--warning)";
+    if (f.icon === "error") ico.style.cssText = "background:rgba(220,60,61,.14);color:#ff8f8f";
+    if (f.icon === "eye") ico.style.cssText = "background:rgba(152,135,239,.16);color:#cfc6ff";
+    const item = el("div", {class: "feed-item", style: `animation-delay:${Math.min(i, 12) * 35}ms`}, ico,
+      el("div", {}, el("div", {class: "feed-text", text: f.text}), el("div", {class: "feed-time", text: fmt.ago(f.at)})));
+    if (f.lead_id) { item.style.cursor = "pointer"; item.addEventListener("click", () => openDrawer(f.lead_id)); }
+    box.append(item);
+  });
+}
+
+/* ---------- leads table ---------- */
+const FILTERS = {
+  all: () => true,
+  hot: (l) => ["replied", "interested"].includes(l.status),
+  clients: (l) => CLIENT_STATUSES.includes(l.status),
+  live: (l) => ["deployed", "contacted", "followed_up", "no_response"].includes(l.status),
+  call: (l) => ["phone_only", "to_text", "texted", "called"].includes(l.status),
+  queue: (l) => ["new", "qualified", "verified", "phone_only", "designed"].includes(l.status),
+  skipped: (l) => ["rejected", "lost", "unsubscribed", "bounced", "failed", "archived"].includes(l.status),
+};
+const COLS = [
+  {key: "name", label: "Business"}, {key: "rating", label: "Rating", num: true}, {key: "reviews", label: "Reviews", num: true},
+  {key: "status", label: "Status"}, {key: "views", label: "Views", num: true}, {key: "contact", label: "Contact"}, {key: "updated_at", label: "Updated"},
+];
+function renderLeads(d) {
+  const q = state.search.trim().toLowerCase();
+  let rows = d.leads.filter(FILTERS[state.leadFilter]).filter(l => !q || [l.name, l.city, l.email, l.phone, l.niche].some(v => (v || "").toLowerCase().includes(q)));
+  const {key, dir} = state.sort;
+  rows.sort((a, b) => {
+    const va = key === "contact" ? (a.email || a.phone || "") : a[key], vb = key === "contact" ? (b.email || b.phone || "") : b[key];
+    return (va > vb ? 1 : va < vb ? -1 : 0) * dir;
+  });
+  $("#leads-sub").textContent = `${d.leads.length} found · ${rows.length} shown`;
+  const tbl = $("#leads");
+  tbl.textContent = "";
+  const head = el("tr");
+  COLS.forEach(c => {
+    const th = el("th", {class: c.num ? "num" : null, scope: "col", tabindex: 0, text: c.label,
+      "aria-sort": state.sort.key === c.key ? (state.sort.dir > 0 ? "ascending" : "descending") : null});
+    const go = () => { state.sort = {key: c.key, dir: state.sort.key === c.key ? -state.sort.dir : (c.num || c.key === "updated_at" ? -1 : 1)}; renderLeads(state.data); };
+    th.addEventListener("click", go); th.addEventListener("keydown", (e) => e.key === "Enter" && go());
+    head.append(th);
+  });
+  tbl.append(el("thead", {}, head));
+  const body = el("tbody");
+  rows.slice(0, 400).forEach(l => {
+    const reason = l.status === "rejected" && l.reason ? REASONS[l.reason.split(":")[0]] || l.reason : null;
+    const tr = el("tr", {tabindex: 0, onclick: () => openDrawer(l.id), onkeydown: (e) => e.key === "Enter" && openDrawer(l.id)},
+      el("td", {}, el("div", {class: "biz"}, logoImg(l, 28), el("div", {}, el("b", {text: l.name}), el("span", {text: [l.niche, l.city].filter(Boolean).join(" · ")})))),
+      el("td", {class: "num", text: l.rating != null ? l.rating.toFixed(1) : "–"}),
+      el("td", {class: "num", text: fmt.n(l.reviews)}),
+      el("td", {}, chip(l.status), reason ? el("div", {class: "muted", style: "font-size:12px;margin-top:3px", text: reason}) : null),
+      el("td", {class: "num", title: l.views ? viewsText(l) : null}, l.views ? `${fmt.n(l.views)}×` : "—",
+        l.views ? el("div", {class: "muted", style: "font-size:11.5px", text: fmt.ago(l.last_viewed_at)}) : null),
+      el("td", {class: "muted", text: l.email || l.phone || "—"}),
+      el("td", {class: "muted tnum", text: fmt.ago(l.updated_at)}));
+    body.append(tr);
+  });
+  tbl.append(body);
+}
+
+/* ---------- health ---------- */
+function renderHealth(d) {
+  const a = d.autopilot;
+  $("#schedule-sub").textContent = `Schedule: ${a.schedule}`;
+  const sv = $("#services");
+  sv.textContent = "";
+  a.services.forEach(s => sv.append(el("div", {class: "list-row"}, el("span", {}, s.name, el("div", {class: "muted", text: s.ok ? (s.optional ? "optional" : "connected") : s.hint})),
+    el("span", {class: `ok ${s.ok ? "yes" : s.optional ? "opt" : "no"}`}, icon(s.ok ? "ok" : "bad"), s.ok ? "Ready" : s.optional ? "Not set" : "Missing"))));
+  const lim = $("#limits");
+  lim.textContent = "";
+  lim.append(
+    el("div", {}, el("div", {class: "list-row"}, el("span", {text: "Emails today"}), el("b", {class: "tnum", text: `${a.sent_today} / ${a.cap_today}`})),
+      el("div", {class: "meter"}, el("i", {style: `width:${Math.min(100, 100 * a.sent_today / Math.max(1, a.cap_today))}%`})),
+      el("div", {class: "muted", style: "font-size:12px;margin-top:6px", text: a.cap_today < a.daily_cap ? `Warming up: grows to ${a.daily_cap}/day over two weeks` : `Full speed: ${a.daily_cap}/day`})),
+    el("div", {class: "list-row"}, el("span", {text: "Spend today"}), el("b", {text: fmt.money(a.spend_today)})),
+    el("div", {class: "list-row"}, el("span", {text: "Spend this month"}), el("b", {text: fmt.money(a.spend_month)})),
+    el("div", {class: "list-row"}, el("span", {text: "Mode"}), el("b", {text: a.mode === "send" ? "Sending automatically" : "Drafts only"})));
+  const cp = $("#campaigns");
+  cp.textContent = "";
+  if (!d.campaigns.length) cp.append(el("div", {class: "muted", text: "No campaigns yet — add them in config/settings.toml."}));
+  d.campaigns.forEach(c => cp.append(el("div", {class: "list-row"},
+    el("span", {}, el("b", {text: c.niche.replace(/^./, m => m.toUpperCase())}), el("div", {class: "muted", text: c.location})),
+    el("span", {class: "muted", style: "text-align:right"}, c.last_run ? `${fmt.n(c.found)} scanned · ${fmt.n(c.added)} new` : "Not run yet", el("div", {text: c.last_run ? fmt.ago(c.last_run) : ""})))));
+}
+
+/* ---------- drawer ---------- */
+async function openDrawer(id) {
+  const l = await api.lead(id).catch(() => null);
+  if (!l) return toast("Couldn't load that business.");
+  $("#d-logo").src = l.brand ? markSrc(l.brand.mark) : "";
+  $("#d-logo").style.visibility = l.brand ? "visible" : "hidden";
+  $("#drawer-title").textContent = l.name;
+  $("#d-sub").textContent = [l.niche, l.city, l.rating != null ? `${l.rating}★ (${fmt.n(l.reviews)} reviews)` : null].filter(Boolean).join(" · ");
+  const b = $("#d-body");
+  b.textContent = "";
+  const acts = el("div", {class: "actions"}, leadChip(l));
+  const call = l.call, sms = smsOf(call), tel = telOf(l);
+  if (l.slug && l.demo_url) acts.append(siteLink(l, "Open site"));
+  if (l.email) acts.append(el("a", {class: "btn btn-sm", href: `mailto:${l.email}`}, icon("mail"), "Email"));
+  if (sms) acts.append(el("a", {class: "btn btn-sm", href: sms, onclick: guardDemo}, icon("chat"), l.status === "texted" ? "Text a follow-up" : "Text the link"));
+  if (tel) acts.append(el("a", {class: "btn btn-sm", href: tel, onclick: guardDemo}, icon("phone"), "Call"));
+  if (l.maps_uri) acts.append(el("a", {class: "btn btn-sm", href: l.maps_uri, target: "_blank", rel: "noopener"}, "Google Maps"));
+  if (call) acts.append(
+    el("button", {class: "btn btn-sm", type: "button", onclick: () => markLead(l, "texted")}, "Texted"),
+    el("button", {class: "btn btn-sm", type: "button", onclick: () => markLead(l, "called")}, "Called"));
+  if (l.client) acts.append(el("button", {class: "btn btn-sm btn-primary", type: "button", onclick: () => publishFinal(l)}, icon("site"),
+    httpsOnly(l.client.final_url) ? "Publish again" : "Publish final site now"));
+  if (!CLIENT_STATUSES.includes(l.status)) acts.append(el("button", {class: "btn btn-sm btn-primary", type: "button", onclick: () => setStatus(l, "won", `${l.name} marked as a client 🎉`)}, icon("won"), "Mark won"));
+  if (!["lost", "rejected", ...CLIENT_STATUSES].includes(l.status)) acts.append(el("button", {class: "btn btn-sm", type: "button", onclick: () => setStatus(l, "lost", `${l.name} marked as not interested`)}, "Not interested"));
+  b.append(acts);
+  if (l.client) b.append(clientBox(l));
+  if (l.views) b.append(el("div", {class: "views-note"}, icon("eye"), el("div", {},
+    el("b", {text: viewsText(l)}),
+    el("div", {class: "muted", text: `First opened ${fmt.ago(l.first_viewed_at)}. Your own visits from this dashboard aren't counted.`}))));
+  // A client's finished site as it looks (or will look) once published, on the Mac's dashboard.
+  const frame = l.client && !STATIC && l.slug
+    ? el("iframe", {tabindex: "-1", "aria-hidden": "true", sandbox: "allow-same-origin", title: `${l.name} finished site`, src: `/finals/${encodeURIComponent(l.slug)}/`})
+    : l.slug && l.demo_url ? previewFrame(l) : null;
+  if (frame) {
+    const pv = el("div", {class: "preview"}, frame);
+    b.append(pv);
+    requestAnimationFrame(() => { frame.style.transform = `scale(${pv.clientWidth / 1280})`; });
+  }
+  if (l.reply_excerpt && !(l.client && l.client.last_message)) b.append(el("div", {}, el("p", {class: "block-title", text: `Their reply · ${fmt.ago(l.replied_at)}`}), el("div", {class: "quote", text: `“${l.reply_excerpt.trim()}”`})));
+  if (l.email_preview) b.append(el("div", {}, el("p", {class: "block-title", text: l.email_preview.sent ? "Email that was sent" : "Email it will send"}),
+    el("div", {class: "mail"}, el("div", {class: "subj", text: `To: ${l.email_preview.to || "—"}\nSubject: ${l.email_preview.subject}`}), l.email_preview.body)));
+  if (call && call.message) b.append(el("div", {}, el("p", {class: "block-title", text: "Text to send from your phone"}), el("div", {class: "mail", text: call.message})));
+  if (call && call.script && call.script.length) b.append(el("div", {}, el("p", {class: "block-title", text: "Call script"}),
+    el("ol", {class: "call-script", style: "padding:0 0 0 20px"}, call.script.map(s => el("li", {text: s})))));
+  const facts = el("dl", {class: "kv"});
+  const add = (k, v) => { if (v) facts.append(el("dt", {text: k}), el("dd", {text: v})); };
+  add("Address", l.address); add("Phone", l.phone); add("Email", l.email);
+  if (l.presence) add("Web check", l.presence.notes || (l.presence.found?.length ? `Found: ${l.presence.found.join(", ")}` : "No website or Facebook"));
+  if (l.brand) add("Design", `${l.brand.layout} layout · ${l.brand.fonts.join(" + ")}`);
+  if (l.reason) add("Note", REASONS[l.reason.split(":")[0]] || l.reason);
+  if (l.last_error) add("Last error", l.last_error);
+  b.append(el("div", {}, el("p", {class: "block-title", text: "Details"}), facts));
+  if (l.review_list?.length) {
+    const rv = el("div", {});
+    l.review_list.slice(0, 3).forEach(r => rv.append(el("div", {class: "review"}, el("div", {class: "muted", style: "font-size:12px", text: `${r.author || "Google user"} · ${r.rating ?? ""}★ · ${r.when || ""}`}), r.text)));
+    b.append(el("div", {}, el("p", {class: "block-title", text: "Google reviews"}), rv));
+  }
+  if (l.timeline?.length) {
+    const tl = el("div", {class: "timeline"});
+    l.timeline.slice().reverse().forEach(t => tl.append(el("div", {class: "tl"}, el("i"), el("span", {text: t.text}), el("span", {class: "when", text: fmt.ago(t.at)}))));
+    b.append(el("div", {}, el("p", {class: "block-title", text: "Timeline"}), tl));
+  }
+  $("#scrim").classList.add("on");
+  const dr = $("#drawer");
+  dr.classList.add("on");
+  dr.setAttribute("aria-hidden", "false");
+  $("#d-close").focus();
+}
+// The drawer's client block: where they are, their finished site, photos, web address and DNS record.
+function clientBox(l) {
+  const c = l.client, live = httpsOnly(c.final_url), dom = c.domain || {};
+  const box = el("div", {}, el("p", {class: "block-title", text: "Client"}), el("p", {class: "client-next", text: c.next}));
+  const facts = el("dl", {class: "kv", style: "margin-top:12px"});
+  const add = (k, v) => { if (v) facts.append(el("dt", {text: k}), el("dd", {}, v)); };
+  add("Finished site", live ? el("a", {href: live, target: "_blank", rel: "noopener", text: live.replace(/^https:\/\//, "")}) : "Not published yet");
+  add("Photos", c.photos ? `${c.photos} from them` : "None yet");
+  add("Web address", dom.name ? `${dom.name}: ${dom.label}` : "Free address (no own domain yet)");
+  add("Reached by", c.channel === "text" ? "Text: they have no email address" : "Email");
+  box.append(facts);
+  if (dom.record && dom.state !== "live") box.append(el("p", {class: "call-note", style: "margin-top:10px", text: "The DNS record for their address (wherever it's managed):"}), dnsRecord(dom.record));
+  const list = c.photo_list || [];
+  if (list.length) {
+    const strip = el("div", {class: "photo-strip", style: "margin-top:12px"});
+    list.forEach(p => strip.append(el("figure", {},
+      !STATIC && l.slug && /^photo-[0-9a-f]{10}\.jpg$/.test(p.file || "") ? el("img", {src: `/finals/${encodeURIComponent(l.slug)}/photos/${p.file}`, alt: p.name || "Photo", loading: "lazy"}) : null,
+      el("figcaption", {text: p.id || ""}))));
+    box.append(strip, el("p", {class: "call-note", style: "margin-top:6px", text: `A photo that shouldn't be on their site? On your Mac: uv run leadgen client ${l.ref} photos --remove <the code under it>`}));
+  }
+  if (c.last_message && c.last_message.text) box.append(el("p", {class: "block-title", style: "margin-top:14px", text: `Their last message · ${fmt.ago(c.last_message.at)}`}),
+    el("div", {class: "quote", text: `“${c.last_message.text.trim()}”`}));
+  if (c.client_text) {
+    const sms = c.client_sms ? scheme(c.client_sms[PLATFORM] || c.client_sms.any, "sms:") : null;
+    box.append(el("div", {style: "margin-top:12px"}, clientText(c.client_text, sms)));
+  }
+  return box;
+}
+function closeDrawer() {
+  $("#scrim").classList.remove("on");
+  $("#drawer").classList.remove("on");
+  $("#drawer").setAttribute("aria-hidden", "true");
+}
+$("#scrim").addEventListener("click", closeDrawer);
+$("#d-close").addEventListener("click", closeDrawer);
+addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
+
+const COMMAND_WHAT = {won: "mark NAME as a client", lost: "mark NAME as not interested",
+  texted: "note that you texted NAME", called: "note that you called NAME", publish: "publish NAME's finished website"};
+async function setStatus(l, status, message) {
+  if (STATIC) {
+    const sent = await sendCommand(`${status} ${l.ref}`, (COMMAND_WHAT[status] || "update NAME").replace("NAME", () => l.name));
+    if (sent) { rememberPending(l, status); state.sig.calls = null; renderCalls(state.data); }
+    return;
+  }
+  try { const res = await post(`/api/lead/${encodeURIComponent(l.id)}/status`, {status}); toast(res.message || message); closeDrawer(); await load(true); }
+  catch (err) { toast(`Couldn't update: ${err.message}`); }
+}
+
+/* ---------- controls ---------- */
+$("#range").addEventListener("click", (e) => {
+  const btn = e.target.closest("button"); if (!btn) return;
+  state.days = btn.dataset.days;
+  document.querySelectorAll("#range button").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+  load(true);
+});
+$("#chart-mode").addEventListener("click", (e) => {
+  const btn = e.target.closest("button"); if (!btn) return;
+  state.chartMode = btn.dataset.mode;
+  document.querySelectorAll("#chart-mode button").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+  renderChart(state.data);
+});
+$("#chart-table-btn").addEventListener("click", (e) => {
+  const on = e.currentTarget.getAttribute("aria-pressed") !== "true";
+  e.currentTarget.setAttribute("aria-pressed", String(on));
+  e.currentTarget.textContent = on ? "Chart" : "Table";
+  $("#chart-table").hidden = !on; $("#chart").hidden = on; $("#chart-legend").hidden = on;
+});
+$("#lead-filter").addEventListener("click", (e) => {
+  const btn = e.target.closest("button"); if (!btn) return;
+  state.leadFilter = btn.dataset.f;
+  document.querySelectorAll("#lead-filter button").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+  renderLeads(state.data);
+});
+$("#search").addEventListener("input", (e) => { state.search = e.target.value; renderLeads(state.data); });
+$("#pause-btn").addEventListener("click", async (e) => {
+  const paused = e.currentTarget.dataset.paused !== "1";
+  if (STATIC) return sendCommand(paused ? "pause" : "resume", paused ? "pause" : "resume");
+  try { const res = await post("/api/pause", {paused}); toast(res.message || (paused ? "Autopilot paused — nothing will be sent." : "Autopilot resumed.")); load(true); }
+  catch (err) { toast(err.message); }
+});
+$("#run-btn").addEventListener("click", async () => {
+  try { const res = await post("/api/run"); toast(res.message || "Run started — watch the activity feed."); setTimeout(() => load(true), 1500); }
+  catch (err) { toast(err.message); }
+});
+
+/* ---------- load loop ---------- */
+function showLock(code) {
+  const messages = {
+    badkey: "That key doesn't open this dashboard. Paste your private link again.",
+    missing: "Nothing has been published here yet.",
+    corrupt: "The latest snapshot looks damaged — it will be replaced after the next run.",
+  };
+  if (code === "badkey") { vault.key = null; try { localStorage.removeItem(KEY_NAME); } catch (e) { /* ignore */ } }
+  $("#lock-err").textContent = messages[code] || "";
+  $("#lock").hidden = false;
+  document.body.classList.add("locked");
+  $("#lock-input").focus();
+}
+function hideLock() { $("#lock").hidden = true; document.body.classList.remove("locked"); }
+$("#lock-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const key = keyFromText($("#lock-input").value);
+  if (!key) { $("#lock-err").textContent = "Paste the whole private link (it ends with #key=…)."; return; }
+  vault.key = key;
+  try { localStorage.setItem(KEY_NAME, key); } catch (err) { /* private browsing */ }
+  $("#lock-input").value = "";
+  vault.data = null;
+  load(true);
+});
+function renderFooter(d) {
+  const cloud = d.autopilot.where === "cloud";
+  $("#footer").textContent = STATIC
+    ? `Private dashboard · encrypted · updated after every autopilot run ${cloud ? "in Google Cloud" : "on your Mac"}`
+    : cloud ? "Dashboard on this Mac · the autopilot runs in Google Cloud · this copy is fetched every 10 minutes"
+    : "Local dashboard · your data stays on this Mac · refreshes every 30 seconds";
+}
+function cloudNote(d) {
+  const c = d.cloud;  // only on this Mac's dashboard in cloud mode
+  $("#updated").title = c && c.error ? c.error : "";
+  if (!c) return "";
+  if (c.error) return " · couldn't fetch the cloud's latest data (see: uv run leadgen cloud status)";
+  return c.synced_at ? ` · cloud data from ${fmt.ago(c.synced_at)}` : " · fetching the cloud's data…";
+}
+// Pasting the private link into an open tab only changes the #fragment (no reload), so react to it.
+addEventListener("hashchange", () => { if (STATIC && keyFromText(location.hash)) { vault.data = null; load(true); } });
+
+async function load(force) {
+  const kpis = $("#kpis");
+  if (state.data) kpis.classList.add("refreshing");
+  try {
+    if (STATIC && (!vault.data || Date.now() - vault.loadedAt > 4 * 60000)) await openVault();
+    const d = await api.summary(state.days);
+    if (STATIC) hideLock();
+    state.data = d;
+    if (force) state.sig = {...state.sig, feed: null};
+    renderTop(d); renderKpis(d); renderChart(d); renderFunnel(d); renderHot(d); renderClients(d); renderCalls(d);
+    renderGallery(d); renderMap(d); renderFeed(d); renderLeads(d); renderHealth(d); renderFooter(d);
+    // The daily digest and alerts link straight to a list (…/#calls, …/#clients); land there once it's drawn.
+    if (!state.jumped && ["#calls", "#clients"].includes(location.hash)) {
+      state.jumped = true;
+      const target = $(location.hash);
+      requestAnimationFrame(() => target.scrollIntoView());
+    }
+    $("#updated").textContent = STATIC
+      ? `Snapshot from ${fmt.ago(d.generated_at)}${d.demo ? " · sample data" : ""}`
+      : `Updated ${new Date().toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"})}${d.demo ? " · showing demo data" : ""}${cloudNote(d)}`;
+  } catch (err) {
+    if (STATIC && ["nokey", "badkey", "missing", "corrupt"].includes(err.code)) showLock(err.code);
+    else $("#updated").textContent = STATIC
+      ? `Couldn't load the latest snapshot (${err.message}).`
+      : `Can't reach the dashboard server (${err.message}). Is \`leadgen dashboard\` running?`;
+  } finally {
+    kpis.classList.remove("refreshing");
+  }
+}
+load(true);
+setInterval(() => { if (!document.hidden) load(false); }, STATIC ? 5 * 60000 : 30000);
+})();
+</script>
+</body>
+</html>
